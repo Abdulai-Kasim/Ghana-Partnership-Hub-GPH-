@@ -35,8 +35,6 @@ nav button.active,nav button:hover{background:#0b5e2a;color:#fff}
 .mini{background:#f9fdf9;border:1px solid #e6f0e6;border-radius:12px;padding:16px}
 .mini h3{color:#0b5e2a;margin-bottom:6px}.mini p{font-size:14px;line-height:1.5}
 input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin:7px 0}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.gallery img{width:100%;height:170px;object-fit:cover;border-radius:10px;background:#ddd}
 .tag{display:inline-block;background:#e8f5ec;color:#0b5e2a;padding:4px 10px;border-radius:20px;font-size:12px;margin:2px}
 footer{background:#0b5e2a;color:#fff;text-align:center;padding:16px}
 .hidden{display:none}
@@ -45,7 +43,7 @@ th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
 .progress{height:10px;background:#eee;border-radius:10px;overflow:hidden;margin:8px 0}
 .progress div{height:100%;background:#0b5e2a}
 .partner-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08)}
-.partner-card img{width:100%;height:190px;object-fit:cover;background:#ddd}
+.partner-card img{width:100%;height:210px;object-fit:cover;background:#ddd}
 .partner-card div{padding:16px}
 .partner-card h3{color:#0b5e2a;margin:6px 0}
 .partner-card p{font-size:14px;line-height:1.6}
@@ -54,26 +52,19 @@ th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
 </head>
 <body>
 
-<div id="loginGate">
-<div class="loginBox">
-<img src="uenr-logo.png" onerror="this.src='partnership1.jpg'">
-<h1>Ghana Partnership Hub</h1>
+<div id="loginGate"><div class="loginBox">
+<img src="uenr-logo.png"><h1>Ghana Partnership Hub</h1>
 <p><b>UENR • Group 17 • SDG 17</b><br>Partnerships for the Goals<br>Please log in with your email to continue</p>
-<input id="loginName" placeholder="Your Full Name e.g. Kwame Mensah">
-<input id="loginEmail" type="email" placeholder="Your Email e.g. kwame@gmail.com">
-<input id="loginPass" type="password" placeholder="Create Password">
+<input id="loginName" placeholder="Your Full Name"><input id="loginEmail" type="email" placeholder="Your Email"><input id="loginPass" type="password" placeholder="Create Password">
 <p class="error" id="loginError">Please enter your name and a valid email.</p>
 <button class="btn" onclick="doLogin()">🔐 Login to Continue</button>
 <button class="btn btn-yellow" onclick="guestLogin()">Continue as Guest (Demo)</button>
 <p class="small">By logging in, you agree to use this platform for genuine partnership purposes only.</p>
-</div>
-</div>
+</div></div>
 
 <div id="mainApp" class="hidden">
-<header>
-<div class="header-left"><img src="uenr-logo.png"><div><h1>Ghana Partnership Hub (GPH)</h1><p>UENR • Group 17 • SDG 17 - Partnerships for the Goals</p></div></div>
-<div class="userBox"><div>Welcome, <b id="welcomeName">User</b> 👋<br><span id="welcomeEmail"></span></div><button onclick="doLogout()">Logout</button></div>
-</header>
+<header><div class="header-left"><img src="uenr-logo.png"><div><h1>Ghana Partnership Hub (GPH)</h1><p>UENR • Group 17 • SDG 17 - Partnerships for the Goals</p></div></div>
+<div class="userBox"><div>Welcome, <b id="welcomeName">User</b> 👋<br><span id="welcomeEmail"></span></div><button onclick="doLogout()">Logout</button></div></header>
 
 <nav>
 <button class="active" onclick="show('home',this)">🏠 Home</button>
@@ -120,21 +111,42 @@ th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
 </div>
 
 <div id="partnerships" class="hidden">
-<div class="card hero"><span class="badge">SDG 17 IN ACTION</span><h2>Partnerships in Action 🤝</h2><p>Partnership is when different people and organisations work together for one goal. One has the need, another has the resources, another has the skills. Together, they achieve what none can do alone.</p></div>
+<div class="card hero"><span class="badge">SDG 17 IN ACTION</span><h2>Partnerships in Action 🤝</h2><p>Partnership is when different people and organisations work together for one goal. One has the need, another has the resources, another has the skills.</p></div>
 <div class="grid">
-<div class="partner-card"><img src="partnership1.jpeg"><div><span class="tag">Handshake</span><span class="tag">Agreement</span><h3>1. Partnership Starts With Trust</h3><p>School, university and business agree to work together.</p><div class="partners-row">🏫 School + 🎓 UENR + 🏢 Business</div></div></div>
-<div class="partner-card"><img src="partnership2.jpeg"><div><span class="tag">Community</span><span class="tag">Children</span><h3>2. Community Partnership</h3><p>NGOs and community members support children with learning materials.</p><div class="partners-row">❤️ NGO + 👨‍👩‍👧 Community + 🏫 School</div></div></div>
-<div class="partner-card"><img src="partnership3.jpeg"><div><span class="tag">Education</span><span class="tag">Digital Skills</span><h3>3. Education Partnership</h3><p>UENR students teach digital skills while a business provides computers for Madam Acquah's school.</p><div class="partners-row">🎓 UENR Volunteers + 💻 Computers = 📚 Learning</div></div></div>
-<div class="partner-card"><img src="partnership4.jpeg"><div><span class="tag">Teamwork</span><span class="tag">Planning</span><h3>4. Planning Together</h3><p>Partners meet, plan, share roles and track progress together.</p><div class="partners-row">🤝 Plan Together → Work Together → Grow Together</div></div></div>
-<div class="partner-card"><img src="partnership5.jpeg"><div><span class="tag">Support</span><span class="tag">Donation</span><h3>5. Resource Partnership</h3><p>Businesses donate books, computers and funds to verified needs.</p><div class="partners-row">🎁 Donor + ✅ Verified Need = 🌍 Impact</div></div></div>
-<div class="partner-card"><img src="partnership6.jpeg"><div><span class="tag">Youth</span><span class="tag">Volunteers</span><h3>6. Youth Partnership</h3><p>Young people volunteer their time and skills for development.</p><div class="partners-row">🧑‍🎓 Youth + 🏘️ Community = 💪 Stronger Ghana</div></div></div>
+<div class="partner-card"><img src="partnership1.jpeg"><div><span class="tag">Handshake</span><h3>1. Partnership Starts With Trust</h3><p>School, university and business agree to work together.</p><div class="partners-row">🏫 School + 🎓 UENR + 🏢 Business</div></div></div>
+<div class="partner-card"><img src="partnership2.jpeg"><div><span class="tag">Community</span><h3>2. Community Partnership</h3><p>NGOs and community members support children with learning materials.</p><div class="partners-row">❤️ NGO + Community + School</div></div></div>
+<div class="partner-card"><img src="partnership3.jpeg"><div><span class="tag">Education</span><h3>3. Education Partnership</h3><p>UENR students teach digital skills while a business provides computers.</p><div class="partners-row">🎓 Volunteers + 💻 Computers = 📚 Learning</div></div></div>
+<div class="partner-card"><img src="partnership4.jpeg"><div><span class="tag">Teamwork</span><h3>4. Planning Together</h3><p>Partners meet, plan, share roles and track progress together.</p><div class="partners-row">🤝 Plan → Work → Grow Together</div></div></div>
+<div class="partner-card"><img src="partnership5.jpeg"><div><span class="tag">Support</span><h3>5. Resource Partnership</h3><p>Businesses donate books, computers and funds to verified needs.</p><div class="partners-row">🎁 Donor + Verified Need = Impact</div></div></div>
+<div class="partner-card"><img src="partnership6.jpeg"><div><span class="tag">Youth</span><h3>6. Youth Partnership</h3><p>Young people volunteer their time and skills for development.</p><div class="partners-row">🧑‍🎓 Youth + Community = Stronger Ghana</div></div></div>
 </div>
-<div class="card"><h3>Our Partnership Example</h3><p style="line-height:1.8;margin-top:8px"><b>Need:</b> Basic School needs digital skills support<br><b>Partner 1:</b> UENR provides student volunteers<br><b>Partner 2:</b> Local Business provides computers<br><b>Partner 3:</b> District Assembly verifies and coordinates<br><b>Result:</b> Pupils learn, school improves, students gain experience. Everybody wins. That is SDG 17.</p></div>
+<div class="card"><h3>Our Partnership Example</h3><p style="line-height:1.8;margin-top:8px"><b>Need:</b> Basic School needs digital skills<br><b>UENR:</b> Student volunteers<br><b>Business:</b> Computers<br><b>District Assembly:</b> Verification<br><b>Result:</b> Everybody wins. That is SDG 17.</p></div>
 </div>
 
+<!-- FIELDWORK WITH CAPTIONS -->
 <div id="fieldwork" class="hidden">
-<div class="card"><h2>Our Fieldwork - Evidence</h2><p style="line-height:1.7;margin-top:8px"><b>Visit:</b> Basic School<br><b>Interviewee:</b> Madam Acquah (Headmistress)<br><b>Team:</b> Group 17, UENR</p></div>
-<div class="card"><h3>Photos from Our Visit</h3><div class="gallery"><img src="photo1.jpg"><img src="photo2.jpg"><img src="photo3.jpg"><img src="photo4.jpg"><img src="photo5.jpg"><img src="photo6.jpg"><img src="photo7.jpg"></div></div>
+<div class="card hero"><span class="badge">GROUP 17 • FIELDWORK EVIDENCE</span><h2>Our Fieldwork 📸</h2><p>We visited a basic school in the Sunyani area and interviewed the Headmistress, Madam Acquah. These photos are evidence of our visit, our interview, and what we learned about partnership needs.</p></div>
+
+<div class="card"><h3>What We Did</h3><p style="line-height:1.8;margin-top:8px"><b>Visit:</b> Basic School<br><b>Interviewee:</b> Madam Acquah (Headmistress)<br><b>Team:</b> Group 17, UENR<br><b>Method:</b> Face-to-face interview, observation, photos and videos</p>
+<ul style="margin:10px 0 0 18px;line-height:1.8"><li>School needs external partnership support</li><li>Finding credible partners is difficult without a central platform</li><li>Communication is mostly face-to-face and phone calls</li><li>A verified platform like GPH would help connect them to partners</li></ul></div>
+
+<div class="grid">
+<div class="partner-card"><img src="photo1.jpg"><div><span class="tag">Arrival</span><span class="tag">Evidence 1</span><h3>1. Arrival at the School</h3><p>Group 17 arrives at the basic school for our fieldwork visit. We introduced ourselves as UENR students working on SDG 17, Partnerships for the Goals.</p></div></div>
+
+<div class="partner-card"><img src="photo2.jpg"><div><span class="tag">Interview</span><span class="tag">Madam Acquah</span><h3>2. Interview With Madam Acquah</h3><p>We interviewed the Headmistress, Madam Acquah, in her office. She explained the challenges of the school and the kind of partnership support they need.</p></div></div>
+
+<div class="partner-card"><img src="photo3.jpg"><div><span class="tag">Discussion</span><span class="tag">Needs</span><h3>3. Discussing the School's Needs</h3><p>Madam Acquah shared needs such as learning materials, computers and digital skills training. This became the main Need on our Needs Board.</p></div></div>
+
+<div class="partner-card"><img src="photo4.jpg"><div><span class="tag">Observation</span><span class="tag">School</span><h3>4. Observing the School Environment</h3><p>We observed the school environment and classrooms to understand the learning conditions and where partnership support would make the biggest impact.</p></div></div>
+
+<div class="partner-card"><img src="photo5.jpg"><div><span class="tag">Teamwork</span><span class="tag">Group 17</span><h3>5. Group 17 Teamwork</h3><p>Our team worked together during the visit, asking questions, taking notes, and recording evidence. Teamwork is also partnership in action.</p></div></div>
+
+<div class="partner-card"><img src="photo6.jpg"><div><span class="tag">UENR</span><span class="tag">University</span><h3>6. Back at UENR</h3><p>After the fieldwork, we returned to UENR to analyse our findings and design the Ghana Partnership Hub based on real needs, not assumptions.</p></div></div>
+
+<div class="partner-card"><img src="photo7.jpg"><div><span class="tag">Conclusion</span><span class="tag">SDG 17</span><h3>7. From Fieldwork to Solution</h3><p>This visit proved our idea: schools have needs, partners have resources, but they are not connected. GPH connects them in one verified platform.</p><div class="partners-row">🏫 School Need + 🤝 Partner Offer = 🌍 SDG 17</div></div></div>
+</div>
+
+<div class="card"><h3>Key Lesson From Fieldwork</h3><p style="line-height:1.8;margin-top:8px">Partnership is not theory. Madam Acquah's school is ready to partner, UENR students are ready to volunteer, and businesses can support with resources. What is missing is a trusted connection. That is why we built Ghana Partnership Hub.</p></div>
 </div>
 
 <div id="feedback" class="hidden">
