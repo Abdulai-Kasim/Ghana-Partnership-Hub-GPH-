@@ -130,9 +130,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <textarea id="supMessage" rows="4" placeholder="Your message to Admin..."></textarea>
 <button class="btn btn-yellow" onclick="addSupport()">📩 Send to Admin</button>
 <p class="small">🔒 Private: Only the Admin can see your message and contact details.</p></div>
+<div class="card"><h3>🏆 Approved Supporters</h3>
+<p style="margin:8px 0">These organisations have been approved by Admin.</p>
+<div id="approvedList">Loading...</div></div>
 <div class="card hidden" id="supportInboxCard" style="border:2px solid #f2b705">
 <h3>📥 Support Requests Inbox (Admin Only)</h3>
-<p style="margin:8px 0">People who want to support. Contact them using their phone/email.</p>
+<p style="margin:8px 0">People who want to support. Approve, reject, then notify them.</p>
 <div id="supportList">Loading...</div></div>
 </div>
 
@@ -199,7 +202,7 @@ var db=firebase.database(),isAdmin=false;
 var organisations=[{name:"UENR",type:"University",location:"Sunyani",status:"✅ Verified"},{name:"Basic School - The Headmistress",type:"School",location:"Sunyani Area",status:"✅ Verified"},{name:"District Assembly",type:"Government",location:"Sunyani",status:"✅ Verified"},{name:"Local Business",type:"Business",location:"Sunyani",status:"⏳ Pending"},{name:"Community NGO",type:"NGO",location:"Bono Region",status:"✅ Verified"},{name:"Youth Volunteers Group",type:"Youth Group",location:"Sunyani",status:"✅ Verified"},{name:"Health Directorate",type:"Government",location:"Bono Region",status:"✅ Verified"},{name:"Farmers Association",type:"Association",location:"Sunyani Area",status:"✅ Verified"},{name:"Women's Group",type:"Community",location:"Sunyani Area",status:"✅ Verified"},{name:"ICT Training Centre",type:"Business",location:"Sunyani",status:"✅ Verified"},{name:"Church Community Group",type:"Faith Group",location:"Sunyani",status:"✅ Verified"},{name:"Library Service",type:"Government",location:"Bono Region",status:"✅ Verified"}];
 var matched=["Basic School + UENR — Digital Skills Training","Basic School + Local Business — Computers","Farmers Association + UENR — Agriculture Support","Youth Group + ICT Centre — Vocational Training","Women's Group + Community NGO — Business Training","Community Clinic + Health Directorate — Health Education"];
 var projects=[{name:"School Digital Skills",partners:"Basic School + UENR + Local Business",progress:60},{name:"Library Books Project",partners:"Basic School + Library Service",progress:40},{name:"Youth Vocational Training",partners:"Youth Group + ICT Centre",progress:25}];
-var allNeeds=[],allOffers=[],allFeedback=[],allSupport=[],supportRef=null;
+var allNeeds=[],allOffers=[],allFeedback=[],allSupport=[],allApproved=[],supportRef=null;
 function esc(s){return (s||"").toString().replace(/</g,"&lt;").replace(/'/g,"&#39;");}
 function toArray(obj){if(!obj)return[];return Object.keys(obj).map(function(k){var v=obj[k];v._id=k;return v;}).sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);});}
 
@@ -216,7 +219,7 @@ firebase.auth().onAuthStateChanged(function(user){
   supportRef.on("value",function(s){allSupport=toArray(s.val());renderSupport();});
  }
  if(!isAdmin&&supportRef){supportRef.off();supportRef=null;allSupport=[];}
- renderAll();renderSupport();
+ renderAll();renderSupport();renderApproved();
 });
 function adminLogin(){
  var email=document.getElementById("adminEmail").value.trim(),pass=document.getElementById("adminPass").value;
@@ -229,12 +232,30 @@ function adminLogout(){firebase.auth().signOut();}
 db.ref("gph_needs").on("value",function(s){allNeeds=toArray(s.val());renderAll();});
 db.ref("gph_offers").on("value",function(s){allOffers=toArray(s.val());renderAll();});
 db.ref("gph_feedback").on("value",function(s){allFeedback=toArray(s.val());renderAll();});
+db.ref("gph_approved_support").on("value",function(s){allApproved=toArray(s.val());renderApproved();});
 
+function renderApproved(){
+ var box=document.getElementById("approvedList");if(!box)return;
+ box.innerHTML=allApproved.length?allApproved.map(function(r){
+  return '<div class="list-item"><span class="tag">✅ Approved by Admin</span>'
+  +'<h3 style="margin:8px 0;color:#0b5e2a">'+esc(r.org)+'</h3>'
+  +'<p style="line-height:1.7"><b>Location:</b> '+esc(r.location)+'<br>'
+  +'<b>Supporting:</b> '+esc(r.target)+'<br>'
+  +'<b>Offer:</b> '+esc(r.offer)+'</p>'
+  +(isAdmin?'<button class="btn btn-small btn-red" style="margin-top:8px" onclick="deleteItem(\'gph_approved_support\',\''+r._id+'\')">Remove</button>':'')
+  +'</div>';
+ }).join(""):"<p>No approved supporters yet.</p>";
+}
 function renderSupport(){
  var box=document.getElementById("supportList");if(!box)return;
  box.innerHTML=allSupport.length?allSupport.map(function(r){
   var date=r.createdAt?new Date(r.createdAt).toLocaleString():"";
-  return '<div class="list-item"><span class="tag">🤝 Wants to Support</span><span class="tag">'+esc(date)+'</span>'
+  var status=r.status||"Pending";
+  var badge=status==="Approved"?"✅ Approved":status==="Rejected"?"❌ Rejected":"⏳ Pending";
+  var phone=(r.contact||"").replace(/[^0-9]/g,"");
+  if(phone.charAt(0)==="0")phone="233"+phone.substring(1);
+  var msg=encodeURIComponent("Hello "+r.person+", this is Ghana Partnership Hub Admin. Your support request from "+r.org+" to help "+r.target+" has been "+status.toLowerCase()+". Thank you!");
+  return '<div class="list-item"><span class="tag">'+badge+'</span><span class="tag">'+esc(date)+'</span>'
   +'<h3 style="margin:8px 0;color:#0b5e2a">'+esc(r.org)+'</h3>'
   +'<p style="line-height:1.7"><b>Person in Charge:</b> '+esc(r.person)+'<br>'
   +'<b>Phone / Email:</b> '+esc(r.contact)+'<br>'
@@ -242,8 +263,28 @@ function renderSupport(){
   +'<b>Wants to Help:</b> '+esc(r.target)+'<br>'
   +'<b>What They Offer:</b> '+esc(r.offer)+'<br>'
   +'<b>Message:</b> '+esc(r.message||"-")+'</p>'
-  +'<button class="btn btn-small btn-red" style="margin-top:8px" onclick="deleteItem(\'gph_support_requests\',\''+r._id+'\')">Delete</button></div>';
+  +'<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">'
+  +(status!=="Approved"?'<button class="btn btn-small" onclick="approveSupport(\''+r._id+'\')">✅ Approve</button>':'')
+  +(status!=="Rejected"?'<button class="btn btn-small btn-yellow" onclick="rejectSupport(\''+r._id+'\')">❌ Reject</button>':'')
+  +(phone.length>=9?'<a href="https://wa.me/'+phone+'?text='+msg+'" target="_blank"><button class="btn btn-small">💬 Notify WhatsApp</button></a>':'')
+  +((r.contact||"").includes("@")?'<a href="mailto:'+esc(r.contact)+'?subject=Ghana Partnership Hub - Your Request '+status+'&body='+msg+'"><button class="btn btn-small">📧 Notify Email</button></a>':'')
+  +'<button class="btn btn-small btn-red" onclick="deleteItem(\'gph_support_requests\',\''+r._id+'\')">Delete</button>'
+  +'</div></div>';
  }).join(""):"<p>No support requests yet.</p>";
+ renderApproved();
+}
+function approveSupport(id){
+ if(!requireAdmin())return;
+ var r=allSupport.find(function(x){return x._id===id;});if(!r)return;
+ if(!confirm("Approve "+r.org+"? They will show publicly as Approved Supporter."))return;
+ db.ref("gph_approved_support").push({org:r.org,location:r.location,target:r.target,offer:r.offer,createdAt:Date.now()})
+ .then(function(){return db.ref("gph_support_requests/"+id).update({status:"Approved"});})
+ .then(function(){alert("✅ Approved! Now click Notify WhatsApp/Email to inform them.");})
+ .catch(function(e){alert("❌ Error: "+e.message);});
+}
+function rejectSupport(id){
+ if(!requireAdmin())return;
+ if(confirm("Reject this request?"))db.ref("gph_support_requests/"+id).update({status:"Rejected"});
 }
 function renderAll(){
  if(!document.getElementById("needsList"))return;
@@ -271,10 +312,10 @@ function addSupport(){
  target=document.getElementById("supTarget").value.trim(),
  offer=document.getElementById("supOffer").value.trim();
  if(!org||!person||!contact||!location||!target||!offer){alert("Please fill all boxes with *");return;}
- db.ref("gph_support_requests").push({org:org,person:person,contact:contact,location:location,target:target,offer:offer,message:document.getElementById("supMessage").value,createdAt:Date.now()})
+ db.ref("gph_support_requests").push({org:org,person:person,contact:contact,location:location,target:target,offer:offer,message:document.getElementById("supMessage").value,status:"Pending",createdAt:Date.now()})
  .then(function(){
   ["supOrg","supPerson","supContact","supLocation","supTarget","supOffer","supMessage"].forEach(function(id){document.getElementById(id).value="";});
-  alert("✅ Thank you! Your support request has been sent privately to Admin. Admin will contact you.");
+  alert("✅ Thank you! Your request has been delivered to Admin. Status: ⏳ Pending Approval. Admin will contact you after approval.");
  }).catch(function(e){alert("❌ Error: "+e.message);});
 }
 function requireAdmin(){if(!isAdmin){alert("Only Admin can do this. Login as Admin at top.");return false;}return true;}
@@ -311,7 +352,7 @@ function show(id,btn){
  document.querySelectorAll('.container > div').forEach(function(d){if(d.id!=="adminBar")d.classList.add('hidden');});
  document.getElementById(id).classList.remove('hidden');
  document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('active');});
- if(btn)btn.classList.add('active');renderAll();renderSupport();window.scrollTo(0,0);
+ if(btn)btn.classList.add('active');renderAll();renderSupport();renderApproved();window.scrollTo(0,0);
 }
 function doLogin(){
  var name=document.getElementById('loginName').value.trim(),email=document.getElementById('loginEmail').value.trim();
@@ -323,7 +364,7 @@ function enterApp(name,email){
  document.getElementById('loginGate').style.display='none';
  document.getElementById('mainApp').classList.remove('hidden');
  document.getElementById('welcomeName').innerText=name;
- document.getElementById('welcomeEmail').innerText=email;renderAll();renderSupport();
+ document.getElementById('welcomeEmail').innerText=email;renderAll();renderSupport();renderApproved();
 }
 function doLogout(){localStorage.removeItem('gph_user');location.reload();}
 var saved=localStorage.getItem('gph_user');
