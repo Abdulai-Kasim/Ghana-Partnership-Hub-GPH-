@@ -37,7 +37,7 @@ nav button.active,nav button:hover{background:#0b5e2a;color:#fff}
 .viewText{color:#0b5e2a;font-weight:bold;font-size:13px;margin-top:8px}
 input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin:7px 0}
 .tag{display:inline-block;background:#e8f5ec;color:#0b5e2a;padding:4px 10px;border-radius:20px;font-size:12px;margin:2px}
-footer{background:#0b5e2a;color:#fff;text-align:center;padding:16px}.hidden{display:none}
+footer{background:#0b5e2a;color:#fff;text-align:center;padding:16px}.hidden{display:none!important}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
 .progress{height:10px;background:#eee;border-radius:10px;overflow:hidden;margin:8px 0}.progress div{height:100%;background:#0b5e2a}
 .partner-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08)}
@@ -45,6 +45,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 .partner-card div{padding:16px}.partner-card h3{color:#0b5e2a;margin:6px 0}.partner-card p{font-size:14px;line-height:1.6}
 .partners-row{font-weight:bold;color:#0b5e2a;margin-top:10px;line-height:1.5}
 .list-item{border:1px solid #e6f0e6;border-radius:12px;padding:14px;margin:10px 0;background:#f9fdf9}
+.adminBar{border:2px solid #f2b705}
 </style>
 </head>
 <body>
@@ -73,6 +74,18 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <button onclick="show('dashboard',this)">📊 Dashboard</button>
 </nav>
 <div class="container">
+
+<div class="card adminBar" id="adminBar">
+<h3>🔐 Admin Only</h3>
+<p id="adminStatus" style="margin:8px 0">Visitors can view only. Admin login to post Needs / Offers.</p>
+<div id="adminLoginForm">
+<input id="adminEmail" type="email" placeholder="Admin Email">
+<input id="adminPass" type="password" placeholder="Admin Password">
+<button class="btn btn-yellow" onclick="adminLogin()">Login as Admin</button>
+</div>
+<button class="btn btn-red hidden" id="adminLogoutBtn" onclick="adminLogout()">Logout Admin</button>
+</div>
+
 <div id="home">
 <div class="card hero"><span class="badge">SDG 17 • PARTNERSHIPS FOR THE GOALS</span><h2>Connecting Needs to Partners in Ghana</h2><p>No single organisation can achieve development alone. GPH connects schools, NGOs, businesses, universities and district assemblies.</p></div>
 <div class="grid">
@@ -84,9 +97,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 </div>
 
 <div id="needs" class="hidden">
-<div class="card"><h2>Needs Board</h2><p>Verified community needs. New needs save online in Firebase and everybody can view them.</p></div>
+<div class="card"><h2>Needs Board</h2><p>Verified community needs. Only Admin can post.</p></div>
 <div id="needsList"><div class="card">Loading needs from Firebase...</div></div>
-<div class="card"><h3>+ Post a New Need</h3>
+<div class="card hidden" id="needFormCard"><h3>+ Post a New Need (Admin)</h3>
 <input id="needOrg" placeholder="School / Organisation Name"><input id="needTitle" placeholder="What do you need?">
 <input id="needLocation" placeholder="District / Town"><input id="needContact" placeholder="Contact Person / Phone">
 <select id="needCategory"><option>Education</option><option>Health</option><option>Water & Sanitation</option><option>Agriculture</option><option>Technology</option><option>Other</option></select>
@@ -95,9 +108,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 </div>
 
 <div id="offers" class="hidden">
-<div class="card"><h2>Offers Board</h2><p>Offers save online in Firebase and everybody can view them.</p></div>
+<div class="card"><h2>Offers Board</h2><p>Only Admin can post offers.</p></div>
 <div id="offersList" class="grid"><div class="card">Loading offers...</div></div>
-<div class="card" style="margin-top:16px"><h3>+ Post an Offer</h3>
+<div class="card hidden" id="offerFormCard" style="margin-top:16px"><h3>+ Post an Offer (Admin)</h3>
 <input id="offerOrg" placeholder="Your Organisation"><input id="offerTitle" placeholder="What can you offer?">
 <input id="offerLocation" placeholder="District / Town"><input id="offerContact" placeholder="Contact Person / Phone">
 <textarea id="offerDesc" rows="3" placeholder="Describe your offer..."></textarea>
@@ -148,7 +161,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <div class="card mini clickable" onclick="showDashboardList('matched')"><h3>6</h3><p>Partnerships Matched</p><p class="viewText">👆 Tap to view them</p></div>
 <div class="card mini clickable" onclick="showDashboardList('projects')"><h3>3</h3><p>Projects In Progress</p><p class="viewText">👆 Tap to view them</p></div>
 </div>
-<div class="card" id="dashboardDetail"><h3>Select a card above </h3><p style="margin-top:8px">The list will appear here.</p></div>
+<div class="card" id="dashboardDetail"><h3>Select a card above 👆</h3><p style="margin-top:8px">The list will appear here.</p></div>
 <div class="card"><h3>Demo Project: School Digital Skills</h3><p><b>Partners:</b> Basic School + UENR + Local Business</p><p>Progress: 60%</p><div class="progress"><div style="width:60%"></div></div><p>Need Posted → Partner Matched → Computers Delivered → Training Completed</p></div>
 </div>
 </div>
@@ -156,111 +169,87 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyCNnTrPMA8FjajbUexAFScecSUIK10oxSs",
-  authDomain: "municipal-hospital-2ae0c.firebaseapp.com",
-  databaseURL: "https://municipal-hospital-2ae0c-default-rtdb.firebaseio.com",
-  projectId: "municipal-hospital-2ae0c",
-  storageBucket: "municipal-hospital-2ae0c.firebasestorage.app",
-  messagingSenderId: "462310307680",
-  appId: "1:462310307680:web:f3122400063e17ec3c9005"
-};
+const firebaseConfig={apiKey:"AIzaSyCNnTrPMA8FjajbUexAFScecSUIK10oxSs",authDomain:"municipal-hospital-2ae0c.firebaseapp.com",databaseURL:"https://municipal-hospital-2ae0c-default-rtdb.firebaseio.com",projectId:"municipal-hospital-2ae0c",storageBucket:"municipal-hospital-2ae0c.firebasestorage.app",messagingSenderId:"462310307680",appId:"1:462310307680:web:f3122400063e17ec3c9005"};
+const ADMIN_UID="SyD0V5Q81FOct9YAmclVQuNNLq63";
 firebase.initializeApp(firebaseConfig);
-var db=firebase.database();
+var db=firebase.database(),isAdmin=false;
 
-var organisations=[
-{name:"UENR",type:"University",location:"Sunyani",status:" Verified"},
-{name:"Basic School - The Headmistress",type:"School",location:"Sunyani Area",status:" Verified"},
-{name:"District Assembly",type:"Government",location:"Sunyani",status:" Verified"},
-{name:"Local Business",type:"Business",location:"Sunyani",status:" Pending"},
-{name:"Community NGO",type:"NGO",location:"Bono Region",status:" Verified"},
-{name:"Youth Volunteers Group",type:"Youth Group",location:"Sunyani",status:" Verified"},
-{name:"Health Directorate",type:"Government",location:"Bono Region",status:" Verified"},
-{name:"Farmers Association",type:"Association",location:"Sunyani Area",status:" Verified"},
-{name:"Women's Group",type:"Community",location:"Sunyani Area",status:" Verified"},
-{name:"ICT Training Centre",type:"Business",location:"Sunyani",status:" Verified"},
-{name:"Church Community Group",type:"Faith Group",location:"Sunyani",status:" Verified"},
-{name:"Library Service",type:"Government",location:"Bono Region",status:" Verified"}];
-
-var seedNeeds=[
-{org:"Basic School",title:"Learning Materials & Digital Skills",location:"Sunyani Area",contact:"The Headmistress",category:"Education",desc:"The school needs teaching materials, basic computers and digital skills training.",createdAt:1},
-{org:"Community Clinic",title:"Health Education Materials",location:"Sunyani Area",contact:"Clinic In-Charge",category:"Health",desc:"Posters and materials for community health education.",createdAt:2},
-{org:"Farmers Association",title:"Irrigation Support",location:"Bono Region",contact:"Chairman",category:"Agriculture",desc:"Support for dry-season farming.",createdAt:3},
-{org:"Youth Group",title:"Vocational Training Tools",location:"Sunyani",contact:"Youth Leader",category:"Education",desc:"Tools for skills training for young people.",createdAt:4},
-{org:"Basic School",title:"Library Books",location:"Sunyani Area",contact:"The Headmistress",category:"Education",desc:"Reading books for pupils.",createdAt:5},
-{org:"Women's Group",title:"Business Training",location:"Sunyani Area",contact:"Group Leader",category:"Other",desc:"Training in record keeping and savings.",createdAt:6},
-{org:"Community",title:"Clean Water Point",location:"Bono Region",contact:"Assembly Member",category:"Water & Sanitation",desc:"Repair of community water point.",createdAt:7},
-{org:"ICT Centre",title:"Internet Access",location:"Sunyani",contact:"Manager",category:"Technology",desc:"Affordable internet for student training.",createdAt:8}];
-var seedOffers=[
-{org:"UENR",title:"Volunteers",location:"Sunyani",contact:"Group 17",desc:"Student volunteers and digital skills training.",createdAt:1},
-{org:"Local Business",title:"Computers",location:"Sunyani",contact:"Manager",desc:"Refurbished computers and ICT support.",createdAt:2},
-{org:"District Assembly",title:"Coordination",location:"Sunyani",contact:"Officer",desc:"Coordinate verified partners.",createdAt:3}];
+var organisations=[{name:"UENR",type:"University",location:"Sunyani",status:"✅ Verified"},{name:"Basic School - The Headmistress",type:"School",location:"Sunyani Area",status:"✅ Verified"},{name:"District Assembly",type:"Government",location:"Sunyani",status:"✅ Verified"},{name:"Local Business",type:"Business",location:"Sunyani",status:"⏳ Pending"},{name:"Community NGO",type:"NGO",location:"Bono Region",status:"✅ Verified"},{name:"Youth Volunteers Group",type:"Youth Group",location:"Sunyani",status:"✅ Verified"},{name:"Health Directorate",type:"Government",location:"Bono Region",status:"✅ Verified"},{name:"Farmers Association",type:"Association",location:"Sunyani Area",status:"✅ Verified"},{name:"Women's Group",type:"Community",location:"Sunyani Area",status:"✅ Verified"},{name:"ICT Training Centre",type:"Business",location:"Sunyani",status:"✅ Verified"},{name:"Church Community Group",type:"Faith Group",location:"Sunyani",status:"✅ Verified"},{name:"Library Service",type:"Government",location:"Bono Region",status:"✅ Verified"}];
 var matched=["Basic School + UENR — Digital Skills Training","Basic School + Local Business — Computers","Farmers Association + UENR — Agriculture Support","Youth Group + ICT Centre — Vocational Training","Women's Group + Community NGO — Business Training","Community Clinic + Health Directorate — Health Education"];
 var projects=[{name:"School Digital Skills",partners:"Basic School + UENR + Local Business",progress:60},{name:"Library Books Project",partners:"Basic School + Library Service",progress:40},{name:"Youth Vocational Training",partners:"Youth Group + ICT Centre",progress:25}];
-
 var allNeeds=[],allOffers=[],allFeedback=[];
 function esc(s){return (s||"").toString().replace(/</g,"&lt;");}
 function toArray(obj){if(!obj)return[];return Object.keys(obj).map(function(k){var v=obj[k];v._id=k;return v;}).sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);});}
 
-function seedIfEmpty(path,seed){
- db.ref(path).once("value").then(function(snap){
-  if(!snap.exists()){seed.forEach(function(item){db.ref(path).push(item);});}
- }).catch(function(e){console.log(e);});
+firebase.auth().onAuthStateChanged(function(user){
+ isAdmin=!!(user&&user.uid===ADMIN_UID);
+ document.getElementById("adminStatus").innerText=isAdmin?"✅ Logged in as Admin. You can post and delete.":"Visitors can view only. Admin login to post Needs / Offers.";
+ document.getElementById("adminLoginForm").classList.toggle("hidden",isAdmin);
+ document.getElementById("adminLogoutBtn").classList.toggle("hidden",!isAdmin);
+ document.getElementById("needFormCard").classList.toggle("hidden",!isAdmin);
+ document.getElementById("offerFormCard").classList.toggle("hidden",!isAdmin);
+ renderAll();
+});
+function adminLogin(){
+ var email=document.getElementById("adminEmail").value.trim(),pass=document.getElementById("adminPass").value;
+ firebase.auth().signInWithEmailAndPassword(email,pass)
+ .then(function(c){if(c.user.uid!==ADMIN_UID){alert("This account is not Admin.");firebase.auth().signOut();}else alert("✅ Welcome Admin!");})
+ .catch(function(e){alert("❌ Login failed: "+e.message);});
 }
-seedIfEmpty("gph_needs",seedNeeds);
-seedIfEmpty("gph_offers",seedOffers);
+function adminLogout(){firebase.auth().signOut();}
 
-db.ref("gph_needs").on("value",function(snap){allNeeds=toArray(snap.val());renderAll();},function(e){document.getElementById("needsList").innerHTML="<div class='card'>❌ Firebase error: "+e.message+"<br>Check Realtime Database Rules.</div>";});
-db.ref("gph_offers").on("value",function(snap){allOffers=toArray(snap.val());renderAll();});
-db.ref("gph_feedback").on("value",function(snap){allFeedback=toArray(snap.val());renderAll();});
+db.ref("gph_needs").on("value",function(s){allNeeds=toArray(s.val());renderAll();});
+db.ref("gph_offers").on("value",function(s){allOffers=toArray(s.val());renderAll();});
+db.ref("gph_feedback").on("value",function(s){allFeedback=toArray(s.val());renderAll();});
 
 function renderAll(){
+ if(!document.getElementById("needsList"))return;
  document.getElementById("countNeeds").innerText=allNeeds.length;
  document.getElementById("countOrgs").innerText=organisations.length;
  document.getElementById("needsList").innerHTML=allNeeds.length?allNeeds.map(function(n){
-  return '<div class="card"><span class="tag">'+esc(n.category)+'</span><span class="tag">Active</span><h3 style="margin:8px 0">'+esc(n.org)+' - '+esc(n.title)+'</h3><p><b>Location:</b> '+esc(n.location)+' • <b>Contact:</b> '+esc(n.contact)+'</p><p style="margin:10px 0;line-height:1.6">'+esc(n.desc)+'</p><button class="btn btn-small" onclick="alert(\'Your interest has been sent!\')">Offer Help</button> <button class="btn btn-small btn-red" onclick="deleteItem(\'gph_needs\',\''+n._id+'\')">Delete</button></div>';
- }).join(""):"<div class='card'>No needs yet. Post the first one below.</div>";
-
+  return '<div class="card"><span class="tag">'+esc(n.category)+'</span><span class="tag">Active</span><h3 style="margin:8px 0">'+esc(n.org)+' - '+esc(n.title)+'</h3><p><b>Location:</b> '+esc(n.location)+' • <b>Contact:</b> '+esc(n.contact)+'</p><p style="margin:10px 0;line-height:1.6">'+esc(n.desc)+'</p><button class="btn btn-small" onclick="alert(\'Your interest has been sent!\')">Offer Help</button>'+(isAdmin?' <button class="btn btn-small btn-red" onclick="deleteItem(\'gph_needs\',\''+n._id+'\')">Delete</button>':'')+'</div>';
+ }).join(""):"<div class='card'>No needs yet.</div>";
  document.getElementById("offersList").innerHTML=allOffers.length?allOffers.map(function(o){
-  return '<div class="card mini"><h3>'+esc(o.org)+' - '+esc(o.title)+'</h3><p>'+esc(o.desc)+'</p><p style="margin-top:8px"><b>Location:</b> '+esc(o.location)+'<br><b>Contact:</b> '+esc(o.contact)+'</p><button class="btn btn-small" onclick="alert(\'Request sent!\')">Request This Offer</button> <button class="btn btn-small btn-red" onclick="deleteItem(\'gph_offers\',\''+o._id+'\')">Delete</button></div>';
+  return '<div class="card mini"><h3>'+esc(o.org)+' - '+esc(o.title)+'</h3><p>'+esc(o.desc)+'</p><p style="margin-top:8px"><b>Location:</b> '+esc(o.location)+'<br><b>Contact:</b> '+esc(o.contact)+'</p><button class="btn btn-small" onclick="alert(\'Request sent!\')">Request This Offer</button>'+(isAdmin?' <button class="btn btn-small btn-red" onclick="deleteItem(\'gph_offers\',\''+o._id+'\')">Delete</button>':'')+'</div>';
  }).join(""):"<div class='card'>No offers yet.</div>";
-
  document.getElementById("partnersList").innerHTML="<table><tr><th>Organisation</th><th>Type</th><th>Location</th><th>Status</th></tr>"+organisations.map(function(o){return "<tr><td>"+o.name+"</td><td>"+o.type+"</td><td>"+o.location+"</td><td>"+o.status+"</td></tr>";}).join("")+"</table>";
- document.getElementById("feedbackList").innerHTML=allFeedback.length?allFeedback.map(function(f){return '<div class="list-item"><span class="tag">'+esc(f.type)+'</span><p style="margin-top:6px">'+esc(f.text)+'</p><p class="small">By: '+esc(f.name||"Anonymous")+'</p></div>';}).join(""):"<p>No feedback yet.</p>";
+ document.getElementById("feedbackList").innerHTML=allFeedback.length?allFeedback.map(function(f){return '<div class="list-item"><span class="tag">'+esc(f.type)+'</span><p style="margin-top:6px">'+esc(f.text)+'</p><p class="small">By: '+esc(f.name||"Anonymous")+'</p>'+(isAdmin?'<button class="btn btn-small btn-red" onclick="deleteItem(\'gph_feedback\',\''+f._id+'\')">Delete</button>':'')+'</div>';}).join(""):"<p>No feedback yet.</p>";
 }
+function requireAdmin(){if(!isAdmin){alert("Only Admin can do this. Login as Admin at top.");return false;}return true;}
 function addNeed(){
+ if(!requireAdmin())return;
  var org=document.getElementById("needOrg").value.trim(),title=document.getElementById("needTitle").value.trim();
  if(!org||!title){alert("Please enter Organisation Name and What you need.");return;}
  db.ref("gph_needs").push({org:org,title:title,location:document.getElementById("needLocation").value,contact:document.getElementById("needContact").value||"Not given",category:document.getElementById("needCategory").value,desc:document.getElementById("needDesc").value,createdAt:Date.now()})
- .then(function(){alert("Need saved online! Everybody can now view it.");window.scrollTo(0,0);})
- .catch(function(e){alert(" Error: "+e.message);});
+ .then(function(){alert("✅ Need saved online!");window.scrollTo(0,0);}).catch(function(e){alert("❌ Error: "+e.message);});
 }
 function addOffer(){
+ if(!requireAdmin())return;
  var org=document.getElementById("offerOrg").value.trim(),title=document.getElementById("offerTitle").value.trim();
  if(!org||!title){alert("Please enter Your Organisation and What you can offer.");return;}
  db.ref("gph_offers").push({org:org,title:title,location:document.getElementById("offerLocation").value,contact:document.getElementById("offerContact").value||"Not given",desc:document.getElementById("offerDesc").value,createdAt:Date.now()})
- .then(function(){alert(" Offer saved online! Everybody can now view it.");window.scrollTo(0,0);})
- .catch(function(e){alert(" Error: "+e.message);});
+ .then(function(){alert("✅ Offer saved online!");window.scrollTo(0,0);}).catch(function(e){alert("❌ Error: "+e.message);});
 }
 function addFeedback(){
  var text=document.getElementById("fbText").value.trim();if(!text){alert("Write feedback first.");return;}
  db.ref("gph_feedback").push({name:document.getElementById("fbName").value,type:document.getElementById("fbType").value,text:text,createdAt:Date.now()})
- .then(function(){document.getElementById("fbText").value="";alert("Thank you! Feedback saved online.");});
+ .then(function(){document.getElementById("fbText").value="";alert("Thank you! Feedback saved.");})
+ .catch(function(e){alert("❌ Error: "+e.message);});
 }
-function deleteItem(path,id){if(confirm("Delete this item for everybody?"))db.ref(path+"/"+id).remove();}
-
+function deleteItem(path,id){if(!requireAdmin())return;if(confirm("Delete this item for everybody?"))db.ref(path+"/"+id).remove();}
 function showDashboardList(type){
  var box=document.getElementById("dashboardDetail"),html="";
- if(type==="orgs")html="<h3> Verified Organisations ("+organisations.length+")</h3>"+organisations.map(function(o){return '<div class="list-item"><b>'+o.name+'</b><br>'+o.type+' • '+o.location+'<br>'+o.status+'</div>';}).join("");
- if(type==="needs")html="<h3> Active Needs ("+allNeeds.length+")</h3>"+allNeeds.map(function(n){return '<div class="list-item"><span class="tag">'+esc(n.category)+'</span><br><b>'+esc(n.org)+' - '+esc(n.title)+'</b><br>📍 '+esc(n.location)+' • 👤 '+esc(n.contact)+'<br>'+esc(n.desc)+'</div>';}).join("");
- if(type==="matched")html="<h3> Partnerships Matched (6)</h3>"+matched.map(function(m,i){return '<div class="list-item"><b>'+(i+1)+'.</b> '+m+'</div>';}).join("");
- if(type==="projects")html="<h3> Projects In Progress (3)</h3>"+projects.map(function(p){return '<div class="list-item"><b>'+p.name+'</b><br>Partners: '+p.partners+'<br>Progress: '+p.progress+'%<div class="progress"><div style="width:'+p.progress+'%"></div></div></div>';}).join("");
+ if(type==="orgs")html="<h3>✅ Verified Organisations ("+organisations.length+")</h3>"+organisations.map(function(o){return '<div class="list-item"><b>'+o.name+'</b><br>'+o.type+' • '+o.location+'<br>'+o.status+'</div>';}).join("");
+ if(type==="needs")html="<h3>📌 Active Needs ("+allNeeds.length+")</h3>"+allNeeds.map(function(n){return '<div class="list-item"><span class="tag">'+esc(n.category)+'</span><br><b>'+esc(n.org)+' - '+esc(n.title)+'</b><br>📍 '+esc(n.location)+' • 👤 '+esc(n.contact)+'<br>'+esc(n.desc)+'</div>';}).join("");
+ if(type==="matched")html="<h3>🤝 Partnerships Matched (6)</h3>"+matched.map(function(m,i){return '<div class="list-item"><b>'+(i+1)+'.</b> '+m+'</div>';}).join("");
+ if(type==="projects")html="<h3>🚀 Projects In Progress (3)</h3>"+projects.map(function(p){return '<div class="list-item"><b>'+p.name+'</b><br>Partners: '+p.partners+'<br>Progress: '+p.progress+'%<div class="progress"><div style="width:'+p.progress+'%"></div></div></div>';}).join("");
  box.innerHTML=html;box.scrollIntoView({behavior:"smooth"});
 }
 function show(id,btn){
- document.querySelectorAll('.container > div').forEach(function(d){d.classList.add('hidden');});
+ document.querySelectorAll('.container > div').forEach(function(d){if(d.id!=="adminBar")d.classList.add('hidden');});
  document.getElementById(id).classList.remove('hidden');
  document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('active');});
  if(btn)btn.classList.add('active');renderAll();window.scrollTo(0,0);
