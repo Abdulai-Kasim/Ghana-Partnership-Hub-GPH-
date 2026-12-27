@@ -67,6 +67,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <button class="active" onclick="show('home',this)">🏠 Home</button>
 <button onclick="show('needs',this)">📌 Needs Board</button>
 <button onclick="show('offers',this)">🎁 Offers Board</button>
+<button onclick="show('support',this)">🤝 I Want to Support</button>
 <button onclick="show('partners',this)">🤝 Partners</button>
 <button onclick="show('partnerships',this)">🌍 Partnerships</button>
 <button onclick="show('fieldwork',this)">📸 Our Fieldwork</button>
@@ -115,6 +116,24 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <input id="offerLocation" placeholder="District / Town"><input id="offerContact" placeholder="Contact Person / Phone">
 <textarea id="offerDesc" rows="3" placeholder="Describe your offer..."></textarea>
 <button class="btn" onclick="addOffer()">Submit Offer</button></div>
+</div>
+
+<div id="support" class="hidden">
+<div class="card hero"><span class="badge">PARTNER WITH US</span><h2>🤝 I Want to Support</h2><p>Do you want to help a school, community or organisation? Fill this form. Your message goes privately to the Admin, who will contact you.</p></div>
+<div class="card"><h3>Send a Support Request</h3>
+<input id="supOrg" placeholder="Your Organisation / Your Name *">
+<input id="supPerson" placeholder="Person in Charge (Full Name) *">
+<input id="supContact" placeholder="Phone Number / Email *">
+<input id="supLocation" placeholder="Your Location (Town / District) *">
+<input id="supTarget" placeholder="Which School / Community / Organisation do you want to help? *">
+<input id="supOffer" placeholder="What do you want to offer? e.g. Books, Computers, Money, Training *">
+<textarea id="supMessage" rows="4" placeholder="Your message to Admin..."></textarea>
+<button class="btn btn-yellow" onclick="addSupport()">📩 Send to Admin</button>
+<p class="small">🔒 Private: Only the Admin can see your message and contact details.</p></div>
+<div class="card hidden" id="supportInboxCard" style="border:2px solid #f2b705">
+<h3>📥 Support Requests Inbox (Admin Only)</h3>
+<p style="margin:8px 0">People who want to support. Contact them using their phone/email.</p>
+<div id="supportList">Loading...</div></div>
 </div>
 
 <div id="partners" class="hidden"><div class="card"><h2>Verified Partners</h2></div><div class="card"><div id="partnersList"></div></div></div>
@@ -180,8 +199,8 @@ var db=firebase.database(),isAdmin=false;
 var organisations=[{name:"UENR",type:"University",location:"Sunyani",status:"✅ Verified"},{name:"Basic School - The Headmistress",type:"School",location:"Sunyani Area",status:"✅ Verified"},{name:"District Assembly",type:"Government",location:"Sunyani",status:"✅ Verified"},{name:"Local Business",type:"Business",location:"Sunyani",status:"⏳ Pending"},{name:"Community NGO",type:"NGO",location:"Bono Region",status:"✅ Verified"},{name:"Youth Volunteers Group",type:"Youth Group",location:"Sunyani",status:"✅ Verified"},{name:"Health Directorate",type:"Government",location:"Bono Region",status:"✅ Verified"},{name:"Farmers Association",type:"Association",location:"Sunyani Area",status:"✅ Verified"},{name:"Women's Group",type:"Community",location:"Sunyani Area",status:"✅ Verified"},{name:"ICT Training Centre",type:"Business",location:"Sunyani",status:"✅ Verified"},{name:"Church Community Group",type:"Faith Group",location:"Sunyani",status:"✅ Verified"},{name:"Library Service",type:"Government",location:"Bono Region",status:"✅ Verified"}];
 var matched=["Basic School + UENR — Digital Skills Training","Basic School + Local Business — Computers","Farmers Association + UENR — Agriculture Support","Youth Group + ICT Centre — Vocational Training","Women's Group + Community NGO — Business Training","Community Clinic + Health Directorate — Health Education"];
 var projects=[{name:"School Digital Skills",partners:"Basic School + UENR + Local Business",progress:60},{name:"Library Books Project",partners:"Basic School + Library Service",progress:40},{name:"Youth Vocational Training",partners:"Youth Group + ICT Centre",progress:25}];
-var allNeeds=[],allOffers=[],allFeedback=[];
-function esc(s){return (s||"").toString().replace(/</g,"&lt;");}
+var allNeeds=[],allOffers=[],allFeedback=[],allSupport=[],supportRef=null;
+function esc(s){return (s||"").toString().replace(/</g,"&lt;").replace(/'/g,"&#39;");}
 function toArray(obj){if(!obj)return[];return Object.keys(obj).map(function(k){var v=obj[k];v._id=k;return v;}).sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);});}
 
 firebase.auth().onAuthStateChanged(function(user){
@@ -191,7 +210,13 @@ firebase.auth().onAuthStateChanged(function(user){
  document.getElementById("adminLogoutBtn").classList.toggle("hidden",!isAdmin);
  document.getElementById("needFormCard").classList.toggle("hidden",!isAdmin);
  document.getElementById("offerFormCard").classList.toggle("hidden",!isAdmin);
- renderAll();
+ document.getElementById("supportInboxCard").classList.toggle("hidden",!isAdmin);
+ if(isAdmin&&!supportRef){
+  supportRef=db.ref("gph_support_requests");
+  supportRef.on("value",function(s){allSupport=toArray(s.val());renderSupport();});
+ }
+ if(!isAdmin&&supportRef){supportRef.off();supportRef=null;allSupport=[];}
+ renderAll();renderSupport();
 });
 function adminLogin(){
  var email=document.getElementById("adminEmail").value.trim(),pass=document.getElementById("adminPass").value;
@@ -205,18 +230,52 @@ db.ref("gph_needs").on("value",function(s){allNeeds=toArray(s.val());renderAll()
 db.ref("gph_offers").on("value",function(s){allOffers=toArray(s.val());renderAll();});
 db.ref("gph_feedback").on("value",function(s){allFeedback=toArray(s.val());renderAll();});
 
+function renderSupport(){
+ var box=document.getElementById("supportList");if(!box)return;
+ box.innerHTML=allSupport.length?allSupport.map(function(r){
+  var date=r.createdAt?new Date(r.createdAt).toLocaleString():"";
+  return '<div class="list-item"><span class="tag">🤝 Wants to Support</span><span class="tag">'+esc(date)+'</span>'
+  +'<h3 style="margin:8px 0;color:#0b5e2a">'+esc(r.org)+'</h3>'
+  +'<p style="line-height:1.7"><b>Person in Charge:</b> '+esc(r.person)+'<br>'
+  +'<b>Phone / Email:</b> '+esc(r.contact)+'<br>'
+  +'<b>Their Location:</b> '+esc(r.location)+'<br>'
+  +'<b>Wants to Help:</b> '+esc(r.target)+'<br>'
+  +'<b>What They Offer:</b> '+esc(r.offer)+'<br>'
+  +'<b>Message:</b> '+esc(r.message||"-")+'</p>'
+  +'<button class="btn btn-small btn-red" style="margin-top:8px" onclick="deleteItem(\'gph_support_requests\',\''+r._id+'\')">Delete</button></div>';
+ }).join(""):"<p>No support requests yet.</p>";
+}
 function renderAll(){
  if(!document.getElementById("needsList"))return;
  document.getElementById("countNeeds").innerText=allNeeds.length;
  document.getElementById("countOrgs").innerText=organisations.length;
  document.getElementById("needsList").innerHTML=allNeeds.length?allNeeds.map(function(n){
-  return '<div class="card"><span class="tag">'+esc(n.category)+'</span><span class="tag">Active</span><h3 style="margin:8px 0">'+esc(n.org)+' - '+esc(n.title)+'</h3><p><b>Location:</b> '+esc(n.location)+' • <b>Contact:</b> '+esc(n.contact)+'</p><p style="margin:10px 0;line-height:1.6">'+esc(n.desc)+'</p><button class="btn btn-small" onclick="alert(\'Your interest has been sent!\')">Offer Help</button>'+(isAdmin?' <button class="btn btn-small btn-red" onclick="deleteItem(\'gph_needs\',\''+n._id+'\')">Delete</button>':'')+'</div>';
+  return '<div class="card"><span class="tag">'+esc(n.category)+'</span><span class="tag">Active</span><h3 style="margin:8px 0">'+esc(n.org)+' - '+esc(n.title)+'</h3><p><b>Location:</b> '+esc(n.location)+' • <b>Contact:</b> '+esc(n.contact)+'</p><p style="margin:10px 0;line-height:1.6">'+esc(n.desc)+'</p><button class="btn btn-small" onclick="prefillSupport(\''+esc(n.org)+'\',\''+esc(n.title)+'\')">🤝 Offer Help</button>'+(isAdmin?' <button class="btn btn-small btn-red" onclick="deleteItem(\'gph_needs\',\''+n._id+'\')">Delete</button>':'')+'</div>';
  }).join(""):"<div class='card'>No needs yet.</div>";
  document.getElementById("offersList").innerHTML=allOffers.length?allOffers.map(function(o){
   return '<div class="card mini"><h3>'+esc(o.org)+' - '+esc(o.title)+'</h3><p>'+esc(o.desc)+'</p><p style="margin-top:8px"><b>Location:</b> '+esc(o.location)+'<br><b>Contact:</b> '+esc(o.contact)+'</p><button class="btn btn-small" onclick="alert(\'Request sent!\')">Request This Offer</button>'+(isAdmin?' <button class="btn btn-small btn-red" onclick="deleteItem(\'gph_offers\',\''+o._id+'\')">Delete</button>':'')+'</div>';
  }).join(""):"<div class='card'>No offers yet.</div>";
  document.getElementById("partnersList").innerHTML="<table><tr><th>Organisation</th><th>Type</th><th>Location</th><th>Status</th></tr>"+organisations.map(function(o){return "<tr><td>"+o.name+"</td><td>"+o.type+"</td><td>"+o.location+"</td><td>"+o.status+"</td></tr>";}).join("")+"</table>";
  document.getElementById("feedbackList").innerHTML=allFeedback.length?allFeedback.map(function(f){return '<div class="list-item"><span class="tag">'+esc(f.type)+'</span><p style="margin-top:6px">'+esc(f.text)+'</p><p class="small">By: '+esc(f.name||"Anonymous")+'</p>'+(isAdmin?'<button class="btn btn-small btn-red" onclick="deleteItem(\'gph_feedback\',\''+f._id+'\')">Delete</button>':'')+'</div>';}).join(""):"<p>No feedback yet.</p>";
+}
+function prefillSupport(org,title){
+ show('support',null);
+ document.getElementById("supTarget").value=org+" - "+title;
+ document.getElementById("supOffer").value=title;
+}
+function addSupport(){
+ var org=document.getElementById("supOrg").value.trim(),
+ person=document.getElementById("supPerson").value.trim(),
+ contact=document.getElementById("supContact").value.trim(),
+ location=document.getElementById("supLocation").value.trim(),
+ target=document.getElementById("supTarget").value.trim(),
+ offer=document.getElementById("supOffer").value.trim();
+ if(!org||!person||!contact||!location||!target||!offer){alert("Please fill all boxes with *");return;}
+ db.ref("gph_support_requests").push({org:org,person:person,contact:contact,location:location,target:target,offer:offer,message:document.getElementById("supMessage").value,createdAt:Date.now()})
+ .then(function(){
+  ["supOrg","supPerson","supContact","supLocation","supTarget","supOffer","supMessage"].forEach(function(id){document.getElementById(id).value="";});
+  alert("✅ Thank you! Your support request has been sent privately to Admin. Admin will contact you.");
+ }).catch(function(e){alert("❌ Error: "+e.message);});
 }
 function requireAdmin(){if(!isAdmin){alert("Only Admin can do this. Login as Admin at top.");return false;}return true;}
 function addNeed(){
@@ -252,7 +311,7 @@ function show(id,btn){
  document.querySelectorAll('.container > div').forEach(function(d){if(d.id!=="adminBar")d.classList.add('hidden');});
  document.getElementById(id).classList.remove('hidden');
  document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('active');});
- if(btn)btn.classList.add('active');renderAll();window.scrollTo(0,0);
+ if(btn)btn.classList.add('active');renderAll();renderSupport();window.scrollTo(0,0);
 }
 function doLogin(){
  var name=document.getElementById('loginName').value.trim(),email=document.getElementById('loginEmail').value.trim();
@@ -264,7 +323,7 @@ function enterApp(name,email){
  document.getElementById('loginGate').style.display='none';
  document.getElementById('mainApp').classList.remove('hidden');
  document.getElementById('welcomeName').innerText=name;
- document.getElementById('welcomeEmail').innerText=email;renderAll();
+ document.getElementById('welcomeEmail').innerText=email;renderAll();renderSupport();
 }
 function doLogout(){localStorage.removeItem('gph_user');location.reload();}
 var saved=localStorage.getItem('gph_user');
