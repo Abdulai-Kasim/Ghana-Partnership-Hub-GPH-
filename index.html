@@ -14,12 +14,16 @@ body{background:#eef3ee;color:#222}
 .loginBox p{font-size:13px;color:#666;line-height:1.5}
 .loginBox input{width:100%;padding:13px;border:1.5px solid #ddd;border-radius:10px;margin:8px 0;font-size:15px}
 .btn{width:100%;background:#0b5e2a;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
-.btn-yellow{background:#f2b705;color:#222}.btn-small{width:auto;padding:8px 14px;font-size:13px}.btn-red{background:#c0392b}
-.small{font-size:12px;color:#888;margin-top:12px}.error{color:red;font-size:13px;display:none;margin-top:6px}
+.btn-yellow{background:#f2b705;color:#222}
+.btn-small{width:auto;padding:8px 14px;font-size:13px}
+.btn-red{background:#c0392b}
+.small{font-size:12px;color:#888;margin-top:12px}
+.error{color:red;font-size:13px;display:none;margin-top:6px}
 header{background:#0b5e2a;color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
 .header-left{display:flex;align-items:center;gap:12px}
 header img{width:52px;height:52px;border-radius:50%;background:#fff;object-fit:contain;padding:3px}
-header h1{font-size:18px}header p{font-size:12px;opacity:.9}
+header h1{font-size:18px}
+header p{font-size:12px;opacity:.9}
 .userBox{text-align:right;font-size:13px}
 .userBox button{background:#f2b705;border:none;padding:6px 12px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:4px}
 nav{background:#fff;display:flex;gap:6px;padding:10px 16px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.08);position:sticky;top:76px;z-index:9}
@@ -28,41 +32,67 @@ nav button.active,nav button:hover{background:#0b5e2a;color:#fff}
 .container{max-width:1100px;margin:auto;padding:18px}
 .card{background:#fff;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
 .hero{background:linear-gradient(135deg,#0b5e2a,#149a4a);color:#fff;border-radius:16px;padding:26px}
-.hero h2{font-size:28px;margin-bottom:8px}.hero p{line-height:1.6}
+.hero h2{font-size:28px;margin-bottom:8px}
+.hero p{line-height:1.6}
 .badge{display:inline-block;background:#f2b705;color:#222;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .mini{background:#f9fdf9;border:1px solid #e6f0e6;border-radius:12px;padding:16px}
-.mini h3{color:#0b5e2a;margin-bottom:6px}.mini p{font-size:14px;line-height:1.5}
-.clickable{cursor:pointer}.clickable:hover{border:2px solid #0b5e2a}.clickable h3{font-size:32px}
+.mini h3{color:#0b5e2a;margin-bottom:6px}
+.mini p{font-size:14px;line-height:1.5}
+.clickable{cursor:pointer}
+.clickable:hover{border:2px solid #0b5e2a}
+.clickable h3{font-size:32px}
 .viewText{color:#0b5e2a;font-weight:bold;font-size:13px;margin-top:8px}
 input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin:7px 0}
 .tag{display:inline-block;background:#e8f5ec;color:#0b5e2a;padding:4px 10px;border-radius:20px;font-size:12px;margin:2px}
-footer{background:#0b5e2a;color:#fff;text-align:center;padding:16px}.hidden{display:none!important}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
-.progress{height:10px;background:#eee;border-radius:10px;overflow:hidden;margin:8px 0}.progress div{height:100%;background:#0b5e2a}
+footer{background:#0b5e2a;color:#fff;text-align:center;padding:16px}
+.hidden{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
+.progress{height:10px;background:#eee;border-radius:10px;overflow:hidden;margin:8px 0}
+.progress div{height:100%;background:#0b5e2a}
 .partner-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08)}
 .partner-card img{width:100%;height:220px;object-fit:cover;background:#ddd}
-.partner-card div{padding:16px}.partner-card h3{color:#0b5e2a;margin:6px 0}.partner-card p{font-size:14px;line-height:1.6}
+.partner-card div{padding:16px}
+.partner-card h3{color:#0b5e2a;margin:6px 0}
+.partner-card p{font-size:14px;line-height:1.6}
 .partners-row{font-weight:bold;color:#0b5e2a;margin-top:10px;line-height:1.5}
 .list-item{border:1px solid #e6f0e6;border-radius:12px;padding:14px;margin:10px 0;background:#f9fdf9}
 .adminBar{border:2px solid #f2b705}
 </style>
 </head>
 <body>
-<div id="loginGate"><div class="loginBox">
-<img src="uenr-logo.png"><h1>Ghana Partnership Hub</h1>
+
+<div id="loginGate">
+<div class="loginBox">
+<img src="uenr-logo.png">
+<h1>Ghana Partnership Hub</h1>
 <p><b>UENR • Group 17 • SDG 17</b><br>Partnerships for the Goals<br>Please log in with your email to continue</p>
-<input id="loginName" placeholder="Your Full Name"><input id="loginEmail" type="email" placeholder="Your Email">
+<input id="loginName" placeholder="Your Full Name">
+<input id="loginEmail" type="email" placeholder="Your Email">
 <input id="loginPass" type="password" placeholder="Create Password">
 <p class="error" id="loginError">Please enter your name and a valid email.</p>
 <button class="btn" onclick="doLogin()">🔐 Login to Continue</button>
 <button class="btn btn-yellow" onclick="guestLogin()">Continue as Guest (Demo)</button>
 <p class="small">By logging in, you agree to use this platform for genuine partnership purposes only.</p>
-</div></div>
+</div>
+</div>
 
 <div id="mainApp" class="hidden">
-<header><div class="header-left"><img src="uenr-logo.png"><div><h1>Ghana Partnership Hub (GPH)</h1><p>UENR • Group 17 • SDG 17 - Partnerships for the Goals</p></div></div>
-<div class="userBox"><div>Welcome, <b id="welcomeName">User</b> 👋<br><span id="welcomeEmail"></span></div><button onclick="doLogout()">Logout</button></div></header>
+<header>
+<div class="header-left">
+<img src="uenr-logo.png">
+<div>
+<h1>Ghana Partnership Hub (GPH)</h1>
+<p>UENR • Group 17 • SDG 17 - Partnerships for the Goals</p>
+</div>
+</div>
+<div class="userBox">
+<div>Welcome, <b id="welcomeName">User</b> 👋<br><span id="welcomeEmail"></span></div>
+<button onclick="doLogout()">Logout</button>
+</div>
+</header>
+
 <nav>
 <button class="active" onclick="show('home',this)">🏠 Home</button>
 <button onclick="show('needs',this)">📌 Needs Board</button>
@@ -74,11 +104,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <button onclick="show('feedback',this)">💬 Feedback</button>
 <button onclick="show('dashboard',this)">📊 Dashboard</button>
 </nav>
+
 <div class="container">
 
 <div class="card adminBar" id="adminBar">
 <h3>🔐 Admin Only</h3>
-<p id="adminStatus" style="margin:8px 0">Visitors can view only. Admin login to post Needs / Offers.</p>
+<p id="adminStatus" style="margin:8px 0">Visitors can view and submit a Need. Admin login to approve Needs / post Offers.</p>
 <div id="adminLoginForm">
 <input id="adminEmail" type="email" placeholder="Admin Email">
 <input id="adminPass" type="password" placeholder="Admin Password">
@@ -88,39 +119,85 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 </div>
 
 <div id="home">
-<div class="card hero"><span class="badge">SDG 17 • PARTNERSHIPS FOR THE GOALS</span><h2>Connecting Needs to Partners in Ghana</h2><p>No single organisation can achieve development alone. GPH connects schools, NGOs, businesses, universities and district assemblies.</p></div>
+<div class="card hero">
+<span class="badge">SDG 17 • PARTNERSHIPS FOR THE GOALS</span>
+<h2>Connecting Needs to Partners in Ghana</h2>
+<p>No single organisation can achieve development alone. GPH connects schools, NGOs, businesses, universities and district assemblies.</p>
+</div>
 <div class="grid">
 <div class="card mini"><h3>🎯 Our Mission</h3><p>Make partnership opportunities visible, verifiable and easy to join.</p></div>
 <div class="card mini"><h3>🏫 Fieldwork School</h3><p>We visited a basic school and interviewed the Headmistress.</p></div>
 <div class="card mini"><h3>⚡ How It Works</h3><p>1. School posts Need<br>2. Partner posts Offer<br>3. GPH matches them<br>4. Track progress together</p></div>
 </div>
-<div class="card"><h3>What is SDG 17?</h3><p style="line-height:1.7;margin-top:8px">SDG 17 calls for finance, technology, capacity building, trade, data and multi-stakeholder partnerships.</p></div>
+<div class="card"><h3>What is SDG 17?</h3>
+<p style="line-height:1.7;margin-top:8px">SDG 17 calls for finance, technology, capacity building, trade, data and multi-stakeholder partnerships.</p></div>
 </div>
 
 <div id="needs" class="hidden">
-<div class="card"><h2>Needs Board</h2><p>Verified community needs. Only Admin can post.</p></div>
+<div class="card"><h2>Needs Board</h2>
+<p>Verified community needs. Anyone can submit a need below, Admin will approve it before it shows here.</p></div>
 <div id="needsList"><div class="card">Loading needs from Firebase...</div></div>
-<div class="card hidden" id="needFormCard"><h3>+ Post a New Need (Admin)</h3>
-<input id="needOrg" placeholder="School / Organisation Name"><input id="needTitle" placeholder="What do you need?">
-<input id="needLocation" placeholder="District / Town"><input id="needContact" placeholder="Contact Person / Phone">
-<select id="needCategory"><option>Education</option><option>Health</option><option>Water & Sanitation</option><option>Agriculture</option><option>Technology</option><option>Other</option></select>
+
+<div class="card" style="border:2px solid #0b5e2a">
+<h3>📌 Post Your Need</h3>
+<p style="margin:8px 0">Are you a school, community or organisation that needs support? Fill this form. It goes privately to Admin for approval.</p>
+<input id="vNeedOrg" placeholder="School / Organisation Name *">
+<input id="vNeedPerson" placeholder="Person in Charge (Full Name) *">
+<input id="vNeedTitle" placeholder="What do you need? e.g. Computers, Books, Borehole *">
+<input id="vNeedLocation" placeholder="District / Town *">
+<input id="vNeedContact" placeholder="Phone Number / Email *">
+<select id="vNeedCategory">
+<option>Education</option><option>Health</option><option>Water & Sanitation</option>
+<option>Agriculture</option><option>Technology</option><option>Other</option>
+</select>
+<textarea id="vNeedDesc" rows="3" placeholder="Describe the need... *"></textarea>
+<button class="btn btn-yellow" onclick="addNeedRequest()">📩 Send Need to Admin</button>
+<p class="small">🔒 You cannot edit or delete other people's needs. Only Admin can approve, reject or delete.</p>
+</div>
+
+<div class="card hidden" id="needInboxCard" style="border:2px solid #f2b705">
+<h3>📥 Need Requests Inbox (Admin Only)</h3>
+<p style="margin:8px 0">Needs submitted by visitors. Approve to publish on Needs Board.</p>
+<div id="needRequestList">Loading...</div>
+</div>
+
+<div class="card hidden" id="needFormCard">
+<h3>+ Post a New Need (Admin)</h3>
+<input id="needOrg" placeholder="School / Organisation Name">
+<input id="needTitle" placeholder="What do you need?">
+<input id="needLocation" placeholder="District / Town">
+<input id="needContact" placeholder="Contact Person / Phone">
+<select id="needCategory">
+<option>Education</option><option>Health</option><option>Water & Sanitation</option>
+<option>Agriculture</option><option>Technology</option><option>Other</option>
+</select>
 <textarea id="needDesc" rows="3" placeholder="Describe the need..."></textarea>
-<button class="btn" onclick="addNeed()">Submit Need</button></div>
+<button class="btn" onclick="addNeed()">Submit Need</button>
+</div>
 </div>
 
 <div id="offers" class="hidden">
 <div class="card"><h2>Offers Board</h2><p>Only Admin can post offers.</p></div>
 <div id="offersList" class="grid"><div class="card">Loading offers...</div></div>
-<div class="card hidden" id="offerFormCard" style="margin-top:16px"><h3>+ Post an Offer (Admin)</h3>
-<input id="offerOrg" placeholder="Your Organisation"><input id="offerTitle" placeholder="What can you offer?">
-<input id="offerLocation" placeholder="District / Town"><input id="offerContact" placeholder="Contact Person / Phone">
+<div class="card hidden" id="offerFormCard" style="margin-top:16px">
+<h3>+ Post an Offer (Admin)</h3>
+<input id="offerOrg" placeholder="Your Organisation">
+<input id="offerTitle" placeholder="What can you offer?">
+<input id="offerLocation" placeholder="District / Town">
+<input id="offerContact" placeholder="Contact Person / Phone">
 <textarea id="offerDesc" rows="3" placeholder="Describe your offer..."></textarea>
-<button class="btn" onclick="addOffer()">Submit Offer</button></div>
+<button class="btn" onclick="addOffer()">Submit Offer</button>
+</div>
 </div>
 
 <div id="support" class="hidden">
-<div class="card hero"><span class="badge">PARTNER WITH US</span><h2>🤝 I Want to Support</h2><p>Do you want to help a school, community or organisation? Fill this form. Your message goes privately to the Admin, who will contact you.</p></div>
-<div class="card"><h3>Send a Support Request</h3>
+<div class="card hero">
+<span class="badge">PARTNER WITH US</span>
+<h2>🤝 I Want to Support</h2>
+<p>Do you want to help a school, community or organisation? Fill this form. Your message goes privately to the Admin, who will contact you.</p>
+</div>
+<div class="card">
+<h3>Send a Support Request</h3>
 <input id="supOrg" placeholder="Your Organisation / Your Name *">
 <input id="supPerson" placeholder="Person in Charge (Full Name) *">
 <input id="supContact" placeholder="Phone Number / Email *">
@@ -129,20 +206,31 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <input id="supOffer" placeholder="What do you want to offer? e.g. Books, Computers, Money, Training *">
 <textarea id="supMessage" rows="4" placeholder="Your message to Admin..."></textarea>
 <button class="btn btn-yellow" onclick="addSupport()">📩 Send to Admin</button>
-<p class="small">🔒 Private: Only the Admin can see your message and contact details.</p></div>
-<div class="card"><h3>🏆 Approved Supporters</h3>
+<p class="small">🔒 Private: Only the Admin can see your message and contact details.</p>
+</div>
+<div class="card">
+<h3>🏆 Approved Supporters</h3>
 <p style="margin:8px 0">These organisations have been approved by Admin.</p>
-<div id="approvedList">Loading...</div></div>
+<div id="approvedList">Loading...</div>
+</div>
 <div class="card hidden" id="supportInboxCard" style="border:2px solid #f2b705">
 <h3>📥 Support Requests Inbox (Admin Only)</h3>
 <p style="margin:8px 0">People who want to support. Approve, reject, then notify them.</p>
-<div id="supportList">Loading...</div></div>
+<div id="supportList">Loading...</div>
+</div>
 </div>
 
-<div id="partners" class="hidden"><div class="card"><h2>Verified Partners</h2></div><div class="card"><div id="partnersList"></div></div></div>
+<div id="partners" class="hidden">
+<div class="card"><h2>Verified Partners</h2></div>
+<div class="card"><div id="partnersList"></div></div>
+</div>
 
 <div id="partnerships" class="hidden">
-<div class="card hero"><span class="badge">SDG 17 IN ACTION</span><h2>Partnerships in Action</h2><p>One has the need, another has the resources, another has the skills.</p></div>
+<div class="card hero">
+<span class="badge">SDG 17 IN ACTION</span>
+<h2>Partnerships in Action</h2>
+<p>One has the need, another has the resources, another has the skills.</p>
+</div>
 <div class="grid">
 <div class="partner-card"><img src="partnership1.jpeg"><div><span class="tag">Handshake</span><h3>1. Partnership Starts With Trust</h3><p>School, university and business agree to work together.</p><div class="partners-row">School + 🎓 UENR + Business</div></div></div>
 <div class="partner-card"><img src="partnership2.jpeg"><div><span class="tag">Community</span><h3>2. Community Partnership</h3><p>NGOs and community members support children with learning materials.</p><div class="partners-row">NGO + Community + School</div></div></div>
@@ -150,11 +238,17 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <div class="partner-card"><img src="partnership4.jpeg"><div><span class="tag">Teamwork</span><h3>4. Planning Together</h3><p>Partners meet, plan, share roles and track progress together.</p><div class="partners-row">Plan → Work → Grow Together</div></div></div>
 <div class="partner-card"><img src="partnership5.jpeg"><div><span class="tag">Support</span><h3>5. Resource Partnership</h3><p>Businesses donate books, computers and funds to verified needs.</p><div class="partners-row">Donor + Verified Need = Impact</div></div></div>
 <div class="partner-card"><img src="partnership6.jpeg"><div><span class="tag">Youth</span><h3>6. Youth Partnership</h3><p>Young people volunteer their time and skills for development.</p><div class="partners-row">Youth + Community = Stronger Ghana</div></div></div>
-</div></div>
+</div>
+</div>
 
 <div id="fieldwork" class="hidden">
-<div class="card hero"><span class="badge">GROUP 17 • FIELDWORK EVIDENCE</span><h2>Our Fieldwork 📸</h2><p>We visited a basic school and interviewed the Headmistress.</p></div>
-<div class="card"><h3>What We Did</h3><p style="line-height:1.8;margin-top:8px"><b>Visit:</b> Basic School<br><b>Interviewee:</b> The Headmistress<br><b>Team:</b> Group 17, UENR<br><b>Method:</b> Face-to-face interview, observation and photos</p></div>
+<div class="card hero">
+<span class="badge">GROUP 17 • FIELDWORK EVIDENCE</span>
+<h2>Our Fieldwork 📸</h2>
+<p>We visited a basic school and interviewed the Headmistress.</p>
+</div>
+<div class="card"><h3>What We Did</h3>
+<p style="line-height:1.8;margin-top:8px"><b>Visit:</b> Basic School<br><b>Interviewee:</b> The Headmistress<br><b>Team:</b> Group 17, UENR<br><b>Method:</b> Face-to-face interview, observation and photos</p></div>
 <div class="grid">
 <div class="partner-card"><img src="photo1.jpg"><div><span class="tag">Interview</span><h3>1. Interviewing the Headmistress</h3><p>Discussing with the Headmistress about the school's challenges and support needed.</p></div></div>
 <div class="partner-card"><img src="photo2.jpg"><div><span class="tag">Group Photo</span><h3>2. Picture With the Headmistress</h3><p>After the interview, we took a group picture in the office.</p></div></div>
@@ -164,14 +258,18 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <div class="partner-card"><img src="photo4.jpg"><div><span class="tag">Fieldwork</span><h3>6. Completing Our Visit</h3><p>Group 17 on the school compound before leaving.</p></div></div>
 <div class="partner-card"><img src="photo3.jpg"><div><span class="tag">Conclusion</span><h3>7. From Fieldwork to Solution</h3><p>We designed Ghana Partnership Hub to connect schools to verified partners.</p></div></div>
 </div>
-<div class="card"><h3>Key Lesson</h3><p style="line-height:1.8;margin-top:8px">What is missing is a trusted connection. That is why we built GPH.</p></div>
+<div class="card"><h3>Key Lesson</h3>
+<p style="line-height:1.8;margin-top:8px">What is missing is a trusted connection. That is why we built GPH.</p></div>
 </div>
 
 <div id="feedback" class="hidden">
-<div class="card"><h2>Feedback</h2><input id="fbName" placeholder="Your Name (optional)">
+<div class="card">
+<h2>Feedback</h2>
+<input id="fbName" placeholder="Your Name (optional)">
 <select id="fbType"><option>Comment</option><option>Complaint</option><option>Suggestion</option></select>
 <textarea id="fbText" rows="4" placeholder="Write feedback..."></textarea>
-<button class="btn" onclick="addFeedback()">Submit Feedback</button></div>
+<button class="btn" onclick="addFeedback()">Submit Feedback</button>
+</div>
 <div class="card"><h3>Submitted Feedback</h3><div id="feedbackList">Loading...</div></div>
 </div>
 
@@ -184,8 +282,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <div class="card mini clickable" onclick="showDashboardList('projects')"><h3>3</h3><p>Projects In Progress</p><p class="viewText">👆 Tap to view them</p></div>
 </div>
 <div class="card" id="dashboardDetail"><h3>Select a card above 👆</h3><p style="margin-top:8px">The list will appear here.</p></div>
-<div class="card"><h3>Demo Project: School Digital Skills</h3><p><b>Partners:</b> Basic School + UENR + Local Business</p><p>Progress: 60%</p><div class="progress"><div style="width:60%"></div></div><p>Need Posted → Partner Matched → Computers Delivered → Training Completed</p></div>
+<div class="card">
+<h3>Demo Project: School Digital Skills</h3>
+<p><b>Partners:</b> Basic School + UENR + Local Business</p>
+<p>Progress: 60%</p>
+<div class="progress"><div style="width:60%"></div></div>
+<p>Need Posted → Partner Matched → Computers Delivered → Training Completed</p>
 </div>
+</div>
+
 </div>
 <footer>© Group 17 • UENR • Ghana Partnership Hub • SDG 17</footer>
 </div>
@@ -194,181 +299,486 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;bord
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-const firebaseConfig={apiKey:"AIzaSyCNnTrPMA8FjajbUexAFScecSUIK10oxSs",authDomain:"municipal-hospital-2ae0c.firebaseapp.com",databaseURL:"https://municipal-hospital-2ae0c-default-rtdb.firebaseio.com",projectId:"municipal-hospital-2ae0c",storageBucket:"municipal-hospital-2ae0c.firebasestorage.app",messagingSenderId:"462310307680",appId:"1:462310307680:web:f3122400063e17ec3c9005"};
+const firebaseConfig={
+apiKey:"AIzaSyCNnTrPMA8FjajbUexAFScecSUIK10oxSs",
+authDomain:"municipal-hospital-2ae0c.firebaseapp.com",
+databaseURL:"https://municipal-hospital-2ae0c-default-rtdb.firebaseio.com",
+projectId:"municipal-hospital-2ae0c",
+storageBucket:"municipal-hospital-2ae0c.firebasestorage.app",
+messagingSenderId:"462310307680",
+appId:"1:462310307680:web:f3122400063e17ec3c9005"
+};
 const ADMIN_UID="SyD0V5Q81FOct9YAmclVQuNNLq63";
 firebase.initializeApp(firebaseConfig);
 var db=firebase.database(),isAdmin=false;
 
-var organisations=[{name:"UENR",type:"University",location:"Sunyani",status:"✅ Verified"},{name:"Basic School - The Headmistress",type:"School",location:"Sunyani Area",status:"✅ Verified"},{name:"District Assembly",type:"Government",location:"Sunyani",status:"✅ Verified"},{name:"Local Business",type:"Business",location:"Sunyani",status:"⏳ Pending"},{name:"Community NGO",type:"NGO",location:"Bono Region",status:"✅ Verified"},{name:"Youth Volunteers Group",type:"Youth Group",location:"Sunyani",status:"✅ Verified"},{name:"Health Directorate",type:"Government",location:"Bono Region",status:"✅ Verified"},{name:"Farmers Association",type:"Association",location:"Sunyani Area",status:"✅ Verified"},{name:"Women's Group",type:"Community",location:"Sunyani Area",status:"✅ Verified"},{name:"ICT Training Centre",type:"Business",location:"Sunyani",status:"✅ Verified"},{name:"Church Community Group",type:"Faith Group",location:"Sunyani",status:"✅ Verified"},{name:"Library Service",type:"Government",location:"Bono Region",status:"✅ Verified"}];
-var matched=["Basic School + UENR — Digital Skills Training","Basic School + Local Business — Computers","Farmers Association + UENR — Agriculture Support","Youth Group + ICT Centre — Vocational Training","Women's Group + Community NGO — Business Training","Community Clinic + Health Directorate — Health Education"];
-var projects=[{name:"School Digital Skills",partners:"Basic School + UENR + Local Business",progress:60},{name:"Library Books Project",partners:"Basic School + Library Service",progress:40},{name:"Youth Vocational Training",partners:"Youth Group + ICT Centre",progress:25}];
-var allNeeds=[],allOffers=[],allFeedback=[],allSupport=[],allApproved=[],supportRef=null;
-function esc(s){return (s||"").toString().replace(/</g,"&lt;").replace(/'/g,"&#39;");}
-function toArray(obj){if(!obj)return[];return Object.keys(obj).map(function(k){var v=obj[k];v._id=k;return v;}).sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);});}
+var organisations=[
+{name:"UENR",type:"University",location:"Sunyani",status:"✅ Verified"},
+{name:"Basic School - The Headmistress",type:"School",location:"Sunyani Area",status:"✅ Verified"},
+{name:"District Assembly",type:"Government",location:"Sunyani",status:"✅ Verified"},
+{name:"Local Business",type:"Business",location:"Sunyani",status:"⏳ Pending"},
+{name:"Community NGO",type:"NGO",location:"Bono Region",status:"✅ Verified"},
+{name:"Youth Volunteers Group",type:"Youth Group",location:"Sunyani",status:"✅ Verified"},
+{name:"Health Directorate",type:"Government",location:"Bono Region",status:"✅ Verified"},
+{name:"Farmers Association",type:"Association",location:"Sunyani Area",status:"✅ Verified"},
+{name:"Women's Group",type:"Community",location:"Sunyani Area",status:"✅ Verified"},
+{name:"ICT Training Centre",type:"Business",location:"Sunyani",status:"✅ Verified"},
+{name:"Church Community Group",type:"Faith Group",location:"Sunyani",status:"✅ Verified"},
+{name:"Library Service",type:"Government",location:"Bono Region",status:"✅ Verified"}
+];
+var matched=[
+"Basic School + UENR — Digital Skills Training",
+"Basic School + Local Business — Computers",
+"Farmers Association + UENR — Agriculture Support",
+"Youth Group + ICT Centre — Vocational Training",
+"Women's Group + Community NGO — Business Training",
+"Community Clinic + Health Directorate — Health Education"
+];
+var projects=[
+{name:"School Digital Skills",partners:"Basic School + UENR + Local Business",progress:60},
+{name:"Library Books Project",partners:"Basic School + Library Service",progress:40},
+{name:"Youth Vocational Training",partners:"Youth Group + ICT Centre",progress:25}
+];
+var allNeeds=[],allOffers=[],allFeedback=[],allSupport=[];
+var allApproved=[],allNeedRequests=[],supportRef=null,needReqRef=null;
+
+function esc(s){
+return (s||"").toString().replace(/</g,"&lt;").replace(/'/g,"&#39;");
+}
+function toArray(obj){
+if(!obj)return[];
+return Object.keys(obj).map(function(k){
+var v=obj[k];v._id=k;return v;
+}).sort(function(a,b){
+return (b.createdAt||0)-(a.createdAt||0);
+});
+}
 
 firebase.auth().onAuthStateChanged(function(user){
- isAdmin=!!(user&&user.uid===ADMIN_UID);
- document.getElementById("adminStatus").innerText=isAdmin?"✅ Logged in as Admin. You can post and delete.":"Visitors can view only. Admin login to post Needs / Offers.";
- document.getElementById("adminLoginForm").classList.toggle("hidden",isAdmin);
- document.getElementById("adminLogoutBtn").classList.toggle("hidden",!isAdmin);
- document.getElementById("needFormCard").classList.toggle("hidden",!isAdmin);
- document.getElementById("offerFormCard").classList.toggle("hidden",!isAdmin);
- document.getElementById("supportInboxCard").classList.toggle("hidden",!isAdmin);
- if(isAdmin&&!supportRef){
-  supportRef=db.ref("gph_support_requests");
-  supportRef.on("value",function(s){allSupport=toArray(s.val());renderSupport();});
- }
- if(!isAdmin&&supportRef){supportRef.off();supportRef=null;allSupport=[];}
- renderAll();renderSupport();renderApproved();
+isAdmin=!!(user&&user.uid===ADMIN_UID);
+document.getElementById("adminStatus").innerText=isAdmin?
+"✅ Logged in as Admin. You can post, approve and delete.":
+"Visitors can view and submit a Need. Admin login to approve Needs / post Offers.";
+document.getElementById("adminLoginForm").classList.toggle("hidden",isAdmin);
+document.getElementById("adminLogoutBtn").classList.toggle("hidden",!isAdmin);
+document.getElementById("needFormCard").classList.toggle("hidden",!isAdmin);
+document.getElementById("offerFormCard").classList.toggle("hidden",!isAdmin);
+document.getElementById("supportInboxCard").classList.toggle("hidden",!isAdmin);
+document.getElementById("needInboxCard").classList.toggle("hidden",!isAdmin);
+if(isAdmin&&!supportRef){
+supportRef=db.ref("gph_support_requests");
+supportRef.on("value",function(s){
+allSupport=toArray(s.val());renderSupport();
 });
+}
+if(!isAdmin&&supportRef){
+supportRef.off();supportRef=null;allSupport=[];
+}
+if(isAdmin&&!needReqRef){
+needReqRef=db.ref("gph_need_requests");
+needReqRef.on("value",function(s){
+allNeedRequests=toArray(s.val());renderNeedRequests();
+});
+}
+if(!isAdmin&&needReqRef){
+needReqRef.off();needReqRef=null;allNeedRequests=[];
+}
+renderAll();renderSupport();renderApproved();renderNeedRequests();
+});
+
 function adminLogin(){
- var email=document.getElementById("adminEmail").value.trim(),pass=document.getElementById("adminPass").value;
- firebase.auth().signInWithEmailAndPassword(email,pass)
- .then(function(c){if(c.user.uid!==ADMIN_UID){alert("This account is not Admin.");firebase.auth().signOut();}else alert("✅ Welcome Admin!");})
- .catch(function(e){alert("❌ Login failed: "+e.message);});
+var email=document.getElementById("adminEmail").value.trim();
+var pass=document.getElementById("adminPass").value;
+firebase.auth().signInWithEmailAndPassword(email,pass)
+.then(function(c){
+if(c.user.uid!==ADMIN_UID){
+alert("This account is not Admin.");
+firebase.auth().signOut();
+}else alert("✅ Welcome Admin!");
+})
+.catch(function(e){alert("❌ Login failed: "+e.message);});
 }
 function adminLogout(){firebase.auth().signOut();}
 
-db.ref("gph_needs").on("value",function(s){allNeeds=toArray(s.val());renderAll();});
-db.ref("gph_offers").on("value",function(s){allOffers=toArray(s.val());renderAll();});
-db.ref("gph_feedback").on("value",function(s){allFeedback=toArray(s.val());renderAll();});
-db.ref("gph_approved_support").on("value",function(s){allApproved=toArray(s.val());renderApproved();});
+db.ref("gph_needs").on("value",function(s){
+allNeeds=toArray(s.val());renderAll();
+});
+db.ref("gph_offers").on("value",function(s){
+allOffers=toArray(s.val());renderAll();
+});
+db.ref("gph_feedback").on("value",function(s){
+allFeedback=toArray(s.val());renderAll();
+});
+db.ref("gph_approved_support").on("value",function(s){
+allApproved=toArray(s.val());renderApproved();
+});
+
+function addNeedRequest(){
+var org=document.getElementById("vNeedOrg").value.trim();
+var person=document.getElementById("vNeedPerson").value.trim();
+var title=document.getElementById("vNeedTitle").value.trim();
+var location=document.getElementById("vNeedLocation").value.trim();
+var contact=document.getElementById("vNeedContact").value.trim();
+var desc=document.getElementById("vNeedDesc").value.trim();
+if(!org||!person||!title||!location||!contact||!desc){
+alert("Please fill all boxes with *");return;
+}
+db.ref("gph_need_requests").push({
+org:org,person:person,title:title,location:location,
+contact:contact,category:document.getElementById("vNeedCategory").value,
+desc:desc,status:"Pending",createdAt:Date.now()
+})
+.then(function(){
+["vNeedOrg","vNeedPerson","vNeedTitle","vNeedLocation","vNeedContact","vNeedDesc"]
+.forEach(function(id){document.getElementById(id).value="";});
+alert("✅ Thank you! Your need has been sent to Admin. Status: ⏳ Pending Approval. Admin will contact you and publish it if approved.");
+})
+.catch(function(e){alert("❌ Error: "+e.message);});
+}
+
+function renderNeedRequests(){
+var box=document.getElementById("needRequestList");
+if(!box)return;
+box.innerHTML=allNeedRequests.length?allNeedRequests.map(function(r){
+var date=r.createdAt?new Date(r.createdAt).toLocaleString():"";
+var status=r.status||"Pending";
+var badge=status==="Approved"?"✅ Approved":
+status==="Rejected"?"❌ Rejected":"⏳ Pending";
+var phone=(r.contact||"").replace(/[^0-9]/g,"");
+if(phone.charAt(0)==="0")phone="233"+phone.substring(1);
+var msg=encodeURIComponent("Hello "+r.person+", this is Ghana Partnership Hub Admin. Your need request from "+r.org+" ("+r.title+") has been "+status.toLowerCase()+". Thank you!");
+return '<div class="list-item">'
++'<span class="tag">'+badge+'</span>'
++'<span class="tag">'+esc(r.category)+'</span>'
++'<span class="tag">'+esc(date)+'</span>'
++'<h3 style="margin:8px 0;color:#0b5e2a">'+esc(r.org)+' - '+esc(r.title)+'</h3>'
++'<p style="line-height:1.7"><b>Person in Charge:</b> '+esc(r.person)+'<br>'
++'<b>Phone / Email:</b> '+esc(r.contact)+'<br>'
++'<b>Location:</b> '+esc(r.location)+'<br>'
++'<b>Description:</b> '+esc(r.desc)+'</p>'
++'<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">'
++(status!=="Approved"?'<button class="btn btn-small" onclick="approveNeed(\''+r._id+'\')">✅ Approve & Publish</button>':'')
++(status!=="Rejected"?'<button class="btn btn-small btn-yellow" onclick="rejectNeed(\''+r._id+'\')">❌ Reject</button>':'')
++(phone.length>=9?'<a href="https://wa.me/'+phone+'?text='+msg+'" target="_blank"><button class="btn btn-small">💬 Notify WhatsApp</button></a>':'')
++'<button class="btn btn-small btn-red" onclick="deleteItem(\'gph_need_requests\',\''+r._id+'\')">Delete</button>'
++'</div></div>';
+}).join(""):"<p>No need requests yet.</p>";
+}
+
+function approveNeed(id){
+if(!requireAdmin())return;
+var r=allNeedRequests.find(function(x){return x._id===id;});
+if(!r)return;
+if(!confirm("Approve and publish this need on Needs Board?"))return;
+db.ref("gph_needs").push({
+org:r.org,title:r.title,location:r.location,
+contact:r.person+" - "+r.contact,
+category:r.category,desc:r.desc,createdAt:Date.now()
+})
+.then(function(){
+return db.ref("gph_need_requests/"+id).update({status:"Approved"});
+})
+.then(function(){
+alert("✅ Approved! It is now on Needs Board. Click Notify WhatsApp to inform them.");
+})
+.catch(function(e){alert("❌ Error: "+e.message);});
+}
+function rejectNeed(id){
+if(!requireAdmin())return;
+if(confirm("Reject this need request?"))
+db.ref("gph_need_requests/"+id).update({status:"Rejected"});
+}
 
 function renderApproved(){
- var box=document.getElementById("approvedList");if(!box)return;
- box.innerHTML=allApproved.length?allApproved.map(function(r){
-  return '<div class="list-item"><span class="tag">✅ Approved by Admin</span>'
-  +'<h3 style="margin:8px 0;color:#0b5e2a">'+esc(r.org)+'</h3>'
-  +'<p style="line-height:1.7"><b>Location:</b> '+esc(r.location)+'<br>'
-  +'<b>Supporting:</b> '+esc(r.target)+'<br>'
-  +'<b>Offer:</b> '+esc(r.offer)+'</p>'
-  +(isAdmin?'<button class="btn btn-small btn-red" style="margin-top:8px" onclick="deleteItem(\'gph_approved_support\',\''+r._id+'\')">Remove</button>':'')
-  +'</div>';
- }).join(""):"<p>No approved supporters yet.</p>";
+var box=document.getElementById("approvedList");
+if(!box)return;
+box.innerHTML=allApproved.length?allApproved.map(function(r){
+return '<div class="list-item">'
++'<span class="tag">✅ Approved by Admin</span>'
++'<h3 style="margin:8px 0;color:#0b5e2a">'+esc(r.org)+'</h3>'
++'<p style="line-height:1.7"><b>Location:</b> '+esc(r.location)+'<br>'
++'<b>Supporting:</b> '+esc(r.target)+'<br>'
++'<b>Offer:</b> '+esc(r.offer)+'</p>'
++(isAdmin?'<button class="btn btn-small btn-red" style="margin-top:8px" onclick="deleteItem(\'gph_approved_support\',\''+r._id+'\')">Remove</button>':'')
++'</div>';
+}).join(""):"<p>No approved supporters yet.</p>";
 }
+
 function renderSupport(){
- var box=document.getElementById("supportList");if(!box)return;
- box.innerHTML=allSupport.length?allSupport.map(function(r){
-  var date=r.createdAt?new Date(r.createdAt).toLocaleString():"";
-  var status=r.status||"Pending";
-  var badge=status==="Approved"?"✅ Approved":status==="Rejected"?"❌ Rejected":"⏳ Pending";
-  var phone=(r.contact||"").replace(/[^0-9]/g,"");
-  if(phone.charAt(0)==="0")phone="233"+phone.substring(1);
-  var msg=encodeURIComponent("Hello "+r.person+", this is Ghana Partnership Hub Admin. Your support request from "+r.org+" to help "+r.target+" has been "+status.toLowerCase()+". Thank you!");
-  return '<div class="list-item"><span class="tag">'+badge+'</span><span class="tag">'+esc(date)+'</span>'
-  +'<h3 style="margin:8px 0;color:#0b5e2a">'+esc(r.org)+'</h3>'
-  +'<p style="line-height:1.7"><b>Person in Charge:</b> '+esc(r.person)+'<br>'
-  +'<b>Phone / Email:</b> '+esc(r.contact)+'<br>'
-  +'<b>Their Location:</b> '+esc(r.location)+'<br>'
-  +'<b>Wants to Help:</b> '+esc(r.target)+'<br>'
-  +'<b>What They Offer:</b> '+esc(r.offer)+'<br>'
-  +'<b>Message:</b> '+esc(r.message||"-")+'</p>'
-  +'<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">'
-  +(status!=="Approved"?'<button class="btn btn-small" onclick="approveSupport(\''+r._id+'\')">✅ Approve</button>':'')
-  +(status!=="Rejected"?'<button class="btn btn-small btn-yellow" onclick="rejectSupport(\''+r._id+'\')">❌ Reject</button>':'')
-  +(phone.length>=9?'<a href="https://wa.me/'+phone+'?text='+msg+'" target="_blank"><button class="btn btn-small">💬 Notify WhatsApp</button></a>':'')
-  +((r.contact||"").includes("@")?'<a href="mailto:'+esc(r.contact)+'?subject=Ghana Partnership Hub - Your Request '+status+'&body='+msg+'"><button class="btn btn-small">📧 Notify Email</button></a>':'')
-  +'<button class="btn btn-small btn-red" onclick="deleteItem(\'gph_support_requests\',\''+r._id+'\')">Delete</button>'
-  +'</div></div>';
- }).join(""):"<p>No support requests yet.</p>";
- renderApproved();
+var box=document.getElementById("supportList");
+if(!box)return;
+box.innerHTML=allSupport.length?allSupport.map(function(r){
+var date=r.createdAt?new Date(r.createdAt).toLocaleString():"";
+var status=r.status||"Pending";
+var badge=status==="Approved"?"✅ Approved":
+status==="Rejected"?"❌ Rejected":"⏳ Pending";
+var phone=(r.contact||"").replace(/[^0-9]/g,"");
+if(phone.charAt(0)==="0")phone="233"+phone.substring(1);
+var msg=encodeURIComponent("Hello "+r.person+", this is Ghana Partnership Hub Admin. Your support request from "+r.org+" to help "+r.target+" has been "+status.toLowerCase()+". Thank you!");
+return '<div class="list-item">'
++'<span class="tag">'+badge+'</span>'
++'<span class="tag">'+esc(date)+'</span>'
++'<h3 style="margin:8px 0;color:#0b5e2a">'+esc(r.org)+'</h3>'
++'<p style="line-height:1.7"><b>Person in Charge:</b> '+esc(r.person)+'<br>'
++'<b>Phone / Email:</b> '+esc(r.contact)+'<br>'
++'<b>Their Location:</b> '+esc(r.location)+'<br>'
++'<b>Wants to Help:</b> '+esc(r.target)+'<br>'
++'<b>What They Offer:</b> '+esc(r.offer)+'<br>'
++'<b>Message:</b> '+esc(r.message||"-")+'</p>'
++'<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">'
++(status!=="Approved"?'<button class="btn btn-small" onclick="approveSupport(\''+r._id+'\')">✅ Approve</button>':'')
++(status!=="Rejected"?'<button class="btn btn-small btn-yellow" onclick="rejectSupport(\''+r._id+'\')">❌ Reject</button>':'')
++(phone.length>=9?'<a href="https://wa.me/'+phone+'?text='+msg+'" target="_blank"><button class="btn btn-small">💬 Notify WhatsApp</button></a>':'')
++((r.contact||"").includes("@")?'<a href="mailto:'+esc(r.contact)+'?subject=Ghana Partnership Hub - Your Request '+status+'&body='+msg+'"><button class="btn btn-small">📧 Notify Email</button></a>':'')
++'<button class="btn btn-small btn-red" onclick="deleteItem(\'gph_support_requests\',\''+r._id+'\')">Delete</button>'
++'</div></div>';
+}).join(""):"<p>No support requests yet.</p>";
+renderApproved();
 }
+
 function approveSupport(id){
- if(!requireAdmin())return;
- var r=allSupport.find(function(x){return x._id===id;});if(!r)return;
- if(!confirm("Approve "+r.org+"? They will show publicly as Approved Supporter."))return;
- db.ref("gph_approved_support").push({org:r.org,location:r.location,target:r.target,offer:r.offer,createdAt:Date.now()})
- .then(function(){return db.ref("gph_support_requests/"+id).update({status:"Approved"});})
- .then(function(){alert("✅ Approved! Now click Notify WhatsApp/Email to inform them.");})
- .catch(function(e){alert("❌ Error: "+e.message);});
+if(!requireAdmin())return;
+var r=allSupport.find(function(x){return x._id===id;});
+if(!r)return;
+if(!confirm("Approve "+r.org+"? They will show publicly as Approved Supporter."))return;
+db.ref("gph_approved_support").push({
+org:r.org,location:r.location,target:r.target,
+offer:r.offer,createdAt:Date.now()
+})
+.then(function(){
+return db.ref("gph_support_requests/"+id).update({status:"Approved"});
+})
+.then(function(){
+alert("✅ Approved! Now click Notify WhatsApp/Email to inform them.");
+})
+.catch(function(e){alert("❌ Error: "+e.message);});
 }
 function rejectSupport(id){
- if(!requireAdmin())return;
- if(confirm("Reject this request?"))db.ref("gph_support_requests/"+id).update({status:"Rejected"});
+if(!requireAdmin())return;
+if(confirm("Reject this request?"))
+db.ref("gph_support_requests/"+id).update({status:"Rejected"});
 }
+
 function renderAll(){
- if(!document.getElementById("needsList"))return;
- document.getElementById("countNeeds").innerText=allNeeds.length;
- document.getElementById("countOrgs").innerText=organisations.length;
- document.getElementById("needsList").innerHTML=allNeeds.length?allNeeds.map(function(n){
-  return '<div class="card"><span class="tag">'+esc(n.category)+'</span><span class="tag">Active</span><h3 style="margin:8px 0">'+esc(n.org)+' - '+esc(n.title)+'</h3><p><b>Location:</b> '+esc(n.location)+' • <b>Contact:</b> '+esc(n.contact)+'</p><p style="margin:10px 0;line-height:1.6">'+esc(n.desc)+'</p><button class="btn btn-small" onclick="prefillSupport(\''+esc(n.org)+'\',\''+esc(n.title)+'\')">🤝 Offer Help</button>'+(isAdmin?' <button class="btn btn-small btn-red" onclick="deleteItem(\'gph_needs\',\''+n._id+'\')">Delete</button>':'')+'</div>';
- }).join(""):"<div class='card'>No needs yet.</div>";
- document.getElementById("offersList").innerHTML=allOffers.length?allOffers.map(function(o){
-  return '<div class="card mini"><h3>'+esc(o.org)+' - '+esc(o.title)+'</h3><p>'+esc(o.desc)+'</p><p style="margin-top:8px"><b>Location:</b> '+esc(o.location)+'<br><b>Contact:</b> '+esc(o.contact)+'</p><button class="btn btn-small" onclick="alert(\'Request sent!\')">Request This Offer</button>'+(isAdmin?' <button class="btn btn-small btn-red" onclick="deleteItem(\'gph_offers\',\''+o._id+'\')">Delete</button>':'')+'</div>';
- }).join(""):"<div class='card'>No offers yet.</div>";
- document.getElementById("partnersList").innerHTML="<table><tr><th>Organisation</th><th>Type</th><th>Location</th><th>Status</th></tr>"+organisations.map(function(o){return "<tr><td>"+o.name+"</td><td>"+o.type+"</td><td>"+o.location+"</td><td>"+o.status+"</td></tr>";}).join("")+"</table>";
- document.getElementById("feedbackList").innerHTML=allFeedback.length?allFeedback.map(function(f){return '<div class="list-item"><span class="tag">'+esc(f.type)+'</span><p style="margin-top:6px">'+esc(f.text)+'</p><p class="small">By: '+esc(f.name||"Anonymous")+'</p>'+(isAdmin?'<button class="btn btn-small btn-red" onclick="deleteItem(\'gph_feedback\',\''+f._id+'\')">Delete</button>':'')+'</div>';}).join(""):"<p>No feedback yet.</p>";
+if(!document.getElementById("needsList"))return;
+document.getElementById("countNeeds").innerText=allNeeds.length;
+document.getElementById("countOrgs").innerText=organisations.length;
+document.getElementById("needsList").innerHTML=
+allNeeds.length?allNeeds.map(function(n){
+return '<div class="card">'
++'<span class="tag">'+esc(n.category)+'</span>'
++'<span class="tag">Active</span>'
++'<h3 style="margin:8px 0">'+esc(n.org)+' - '+esc(n.title)+'</h3>'
++'<p><b>Location:</b> '+esc(n.location)+' • <b>Contact:</b> '+esc(n.contact)+'</p>'
++'<p style="margin:10px 0;line-height:1.6">'+esc(n.desc)+'</p>'
++'<button class="btn btn-small" onclick="prefillSupport(\''+esc(n.org)+'\',\''+esc(n.title)+'\')">🤝 Offer Help</button>'
++(isAdmin?' <button class="btn btn-small btn-red" onclick="deleteItem(\'gph_needs\',\''+n._id+'\')">Delete</button>':'')
++'</div>';
+}).join(""):"<div class='card'>No needs yet.</div>";
+
+document.getElementById("offersList").innerHTML=
+allOffers.length?allOffers.map(function(o){
+return '<div class="card mini">'
++'<h3>'+esc(o.org)+' - '+esc(o.title)+'</h3>'
++'<p>'+esc(o.desc)+'</p>'
++'<p style="margin-top:8px"><b>Location:</b> '+esc(o.location)+'<br>'
++'<b>Contact:</b> '+esc(o.contact)+'</p>'
++'<button class="btn btn-small" onclick="prefillRequest(\''+esc(o.org)+'\',\''+esc(o.title)+'\')">Request This Offer</button>'
++(isAdmin?' <button class="btn btn-small btn-red" onclick="deleteItem(\'gph_offers\',\''+o._id+'\')">Delete</button>':'')
++'</div>';
+}).join(""):"<div class='card'>No offers yet.</div>";
+
+document.getElementById("partnersList").innerHTML=
+"<table><tr><th>Organisation</th><th>Type</th><th>Location</th><th>Status</th></tr>"
++organisations.map(function(o){
+return "<tr><td>"+o.name+"</td><td>"+o.type+"</td><td>"+o.location+"</td><td>"+o.status+"</td></tr>";
+}).join("")+"</table>";
+
+document.getElementById("feedbackList").innerHTML=
+allFeedback.length?allFeedback.map(function(f){
+return '<div class="list-item">'
++'<span class="tag">'+esc(f.type)+'</span>'
++'<p style="margin-top:6px">'+esc(f.text)+'</p>'
++'<p class="small">By: '+esc(f.name||"Anonymous")+'</p>'
++(isAdmin?'<button class="btn btn-small btn-red" onclick="deleteItem(\'gph_feedback\',\''+f._id+'\')">Delete</button>':'')
++'</div>';
+}).join(""):"<p>No feedback yet.</p>";
 }
+
 function prefillSupport(org,title){
- show('support',null);
- document.getElementById("supTarget").value=org+" - "+title;
- document.getElementById("supOffer").value=title;
+show('support',null);
+document.getElementById("supTarget").value=org+" - "+title;
+document.getElementById("supOffer").value=title;
 }
+function prefillRequest(org,title){
+show('support',null);
+document.getElementById("supTarget").value="Requesting offer from "+org;
+document.getElementById("supOffer").value="I want to request: "+title;
+document.getElementById("supMessage").value=
+"Hello Admin, I want to request this offer: "+org+" - "+title;
+}
+
 function addSupport(){
- var org=document.getElementById("supOrg").value.trim(),
- person=document.getElementById("supPerson").value.trim(),
- contact=document.getElementById("supContact").value.trim(),
- location=document.getElementById("supLocation").value.trim(),
- target=document.getElementById("supTarget").value.trim(),
- offer=document.getElementById("supOffer").value.trim();
- if(!org||!person||!contact||!location||!target||!offer){alert("Please fill all boxes with *");return;}
- db.ref("gph_support_requests").push({org:org,person:person,contact:contact,location:location,target:target,offer:offer,message:document.getElementById("supMessage").value,status:"Pending",createdAt:Date.now()})
- .then(function(){
-  ["supOrg","supPerson","supContact","supLocation","supTarget","supOffer","supMessage"].forEach(function(id){document.getElementById(id).value="";});
-  alert("✅ Thank you! Your request has been delivered to Admin. Status: ⏳ Pending Approval. Admin will contact you after approval.");
- }).catch(function(e){alert("❌ Error: "+e.message);});
+var org=document.getElementById("supOrg").value.trim();
+var person=document.getElementById("supPerson").value.trim();
+var contact=document.getElementById("supContact").value.trim();
+var location=document.getElementById("supLocation").value.trim();
+var target=document.getElementById("supTarget").value.trim();
+var offer=document.getElementById("supOffer").value.trim();
+if(!org||!person||!contact||!location||!target||!offer){
+alert("Please fill all boxes with *");return;
 }
-function requireAdmin(){if(!isAdmin){alert("Only Admin can do this. Login as Admin at top.");return false;}return true;}
+db.ref("gph_support_requests").push({
+org:org,person:person,contact:contact,location:location,
+target:target,offer:offer,
+message:document.getElementById("supMessage").value,
+status:"Pending",createdAt:Date.now()
+})
+.then(function(){
+["supOrg","supPerson","supContact","supLocation","supTarget","supOffer","supMessage"]
+.forEach(function(id){document.getElementById(id).value="";});
+alert("✅ Thank you! Your request has been delivered to Admin. Status: ⏳ Pending Approval. Admin will contact you after approval.");
+})
+.catch(function(e){alert("❌ Error: "+e.message);});
+}
+
+function requireAdmin(){
+if(!isAdmin){
+alert("Only Admin can do this. Login as Admin at top.");
+return false;
+}
+return true;
+}
+
 function addNeed(){
- if(!requireAdmin())return;
- var org=document.getElementById("needOrg").value.trim(),title=document.getElementById("needTitle").value.trim();
- if(!org||!title){alert("Please enter Organisation Name and What you need.");return;}
- db.ref("gph_needs").push({org:org,title:title,location:document.getElementById("needLocation").value,contact:document.getElementById("needContact").value||"Not given",category:document.getElementById("needCategory").value,desc:document.getElementById("needDesc").value,createdAt:Date.now()})
- .then(function(){alert("✅ Need saved online!");window.scrollTo(0,0);}).catch(function(e){alert("❌ Error: "+e.message);});
+if(!requireAdmin())return;
+var org=document.getElementById("needOrg").value.trim();
+var title=document.getElementById("needTitle").value.trim();
+if(!org||!title){
+alert("Please enter Organisation Name and What you need.");return;
 }
+db.ref("gph_needs").push({
+org:org,title:title,
+location:document.getElementById("needLocation").value,
+contact:document.getElementById("needContact").value||"Not given",
+category:document.getElementById("needCategory").value,
+desc:document.getElementById("needDesc").value,
+createdAt:Date.now()
+})
+.then(function(){alert("✅ Need saved online!");window.scrollTo(0,0);})
+.catch(function(e){alert("❌ Error: "+e.message);});
+}
+
 function addOffer(){
- if(!requireAdmin())return;
- var org=document.getElementById("offerOrg").value.trim(),title=document.getElementById("offerTitle").value.trim();
- if(!org||!title){alert("Please enter Your Organisation and What you can offer.");return;}
- db.ref("gph_offers").push({org:org,title:title,location:document.getElementById("offerLocation").value,contact:document.getElementById("offerContact").value||"Not given",desc:document.getElementById("offerDesc").value,createdAt:Date.now()})
- .then(function(){alert("✅ Offer saved online!");window.scrollTo(0,0);}).catch(function(e){alert("❌ Error: "+e.message);});
+if(!requireAdmin())return;
+var org=document.getElementById("offerOrg").value.trim();
+var title=document.getElementById("offerTitle").value.trim();
+if(!org||!title){
+alert("Please enter Your Organisation and What you can offer.");return;
 }
+db.ref("gph_offers").push({
+org:org,title:title,
+location:document.getElementById("offerLocation").value,
+contact:document.getElementById("offerContact").value||"Not given",
+desc:document.getElementById("offerDesc").value,
+createdAt:Date.now()
+})
+.then(function(){alert("✅ Offer saved online!");window.scrollTo(0,0);})
+.catch(function(e){alert("❌ Error: "+e.message);});
+}
+
 function addFeedback(){
- var text=document.getElementById("fbText").value.trim();if(!text){alert("Write feedback first.");return;}
- db.ref("gph_feedback").push({name:document.getElementById("fbName").value,type:document.getElementById("fbType").value,text:text,createdAt:Date.now()})
- .then(function(){document.getElementById("fbText").value="";alert("Thank you! Feedback saved.");})
- .catch(function(e){alert("❌ Error: "+e.message);});
+var text=document.getElementById("fbText").value.trim();
+if(!text){alert("Write feedback first.");return;}
+db.ref("gph_feedback").push({
+name:document.getElementById("fbName").value,
+type:document.getElementById("fbType").value,
+text:text,createdAt:Date.now()
+})
+.then(function(){
+document.getElementById("fbText").value="";
+alert("Thank you! Feedback saved.");
+})
+.catch(function(e){alert("❌ Error: "+e.message);});
 }
-function deleteItem(path,id){if(!requireAdmin())return;if(confirm("Delete this item for everybody?"))db.ref(path+"/"+id).remove();}
+
+function deleteItem(path,id){
+if(!requireAdmin())return;
+if(confirm("Delete this item for everybody?"))
+db.ref(path+"/"+id).remove();
+}
+
 function showDashboardList(type){
- var box=document.getElementById("dashboardDetail"),html="";
- if(type==="orgs")html="<h3>✅ Verified Organisations ("+organisations.length+")</h3>"+organisations.map(function(o){return '<div class="list-item"><b>'+o.name+'</b><br>'+o.type+' • '+o.location+'<br>'+o.status+'</div>';}).join("");
- if(type==="needs")html="<h3>📌 Active Needs ("+allNeeds.length+")</h3>"+allNeeds.map(function(n){return '<div class="list-item"><span class="tag">'+esc(n.category)+'</span><br><b>'+esc(n.org)+' - '+esc(n.title)+'</b><br>📍 '+esc(n.location)+' • 👤 '+esc(n.contact)+'<br>'+esc(n.desc)+'</div>';}).join("");
- if(type==="matched")html="<h3>🤝 Partnerships Matched (6)</h3>"+matched.map(function(m,i){return '<div class="list-item"><b>'+(i+1)+'.</b> '+m+'</div>';}).join("");
- if(type==="projects")html="<h3>🚀 Projects In Progress (3)</h3>"+projects.map(function(p){return '<div class="list-item"><b>'+p.name+'</b><br>Partners: '+p.partners+'<br>Progress: '+p.progress+'%<div class="progress"><div style="width:'+p.progress+'%"></div></div></div>';}).join("");
- box.innerHTML=html;box.scrollIntoView({behavior:"smooth"});
+var box=document.getElementById("dashboardDetail"),html="";
+if(type==="orgs")
+html="<h3>✅ Verified Organisations ("+organisations.length+")</h3>"
++organisations.map(function(o){
+return '<div class="list-item"><b>'+o.name+'</b><br>'
++o.type+' • '+o.location+'<br>'+o.status+'</div>';
+}).join("");
+if(type==="needs")
+html="<h3>📌 Active Needs ("+allNeeds.length+")</h3>"
++allNeeds.map(function(n){
+return '<div class="list-item"><span class="tag">'+esc(n.category)+'</span><br>'
++'<b>'+esc(n.org)+' - '+esc(n.title)+'</b><br>'
++'📍 '+esc(n.location)+' • 👤 '+esc(n.contact)+'<br>'+esc(n.desc)+'</div>';
+}).join("");
+if(type==="matched")
+html="<h3>🤝 Partnerships Matched (6)</h3>"
++matched.map(function(m,i){
+return '<div class="list-item"><b>'+(i+1)+'.</b> '+m+'</div>';
+}).join("");
+if(type==="projects")
+html="<h3>🚀 Projects In Progress (3)</h3>"
++projects.map(function(p){
+return '<div class="list-item"><b>'+p.name+'</b><br>'
++'Partners: '+p.partners+'<br>Progress: '+p.progress+'%'
++'<div class="progress"><div style="width:'+p.progress+'%"></div></div></div>';
+}).join("");
+box.innerHTML=html;
+box.scrollIntoView({behavior:"smooth"});
 }
+
 function show(id,btn){
- document.querySelectorAll('.container > div').forEach(function(d){if(d.id!=="adminBar")d.classList.add('hidden');});
- document.getElementById(id).classList.remove('hidden');
- document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('active');});
- if(btn)btn.classList.add('active');renderAll();renderSupport();renderApproved();window.scrollTo(0,0);
+document.querySelectorAll('.container > div').forEach(function(d){
+if(d.id!=="adminBar")d.classList.add('hidden');
+});
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('nav button').forEach(function(b){
+b.classList.remove('active');
+});
+if(btn)btn.classList.add('active');
+renderAll();renderSupport();renderApproved();renderNeedRequests();
+window.scrollTo(0,0);
 }
+
 function doLogin(){
- var name=document.getElementById('loginName').value.trim(),email=document.getElementById('loginEmail').value.trim();
- if(!name||!email.includes('@')){document.getElementById('loginError').style.display='block';return;}
- localStorage.setItem('gph_user',JSON.stringify({name:name,email:email}));enterApp(name,email);
+var name=document.getElementById('loginName').value.trim();
+var email=document.getElementById('loginEmail').value.trim();
+if(!name||!email.includes('@')){
+document.getElementById('loginError').style.display='block';
+return;
+}
+localStorage.setItem('gph_user',JSON.stringify({name:name,email:email}));
+enterApp(name,email);
 }
 function guestLogin(){enterApp('Guest User','guest@demo.com');}
 function enterApp(name,email){
- document.getElementById('loginGate').style.display='none';
- document.getElementById('mainApp').classList.remove('hidden');
- document.getElementById('welcomeName').innerText=name;
- document.getElementById('welcomeEmail').innerText=email;renderAll();renderSupport();renderApproved();
+document.getElementById('loginGate').style.display='none';
+document.getElementById('mainApp').classList.remove('hidden');
+document.getElementById('welcomeName').innerText=name;
+document.getElementById('welcomeEmail').innerText=email;
+renderAll();renderSupport();renderApproved();renderNeedRequests();
 }
-function doLogout(){localStorage.removeItem('gph_user');location.reload();}
+function doLogout(){
+localStorage.removeItem('gph_user');
+location.reload();
+}
 var saved=localStorage.getItem('gph_user');
-if(saved){var user=JSON.parse(saved);enterApp(user.name,user.email);}
+if(saved){
+var user=JSON.parse(saved);
+enterApp(user.name,user.email);
+}
 </script>
 </body>
 </html>
