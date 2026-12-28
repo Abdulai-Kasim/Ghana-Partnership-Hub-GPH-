@@ -109,7 +109,7 @@ th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
 
 <div class="card adminBar" id="adminBar">
 <h3>🔐 Admin Only</h3>
-<p id="adminStatus" style="margin:8px 0">Visitors can view and submit a Need. Admin login to approve Needs / post Offers.</p>
+<p id="adminStatus" style="margin:8px 0">Visitors can view and submit a Need / Support. Admin login to approve.</p>
 <div id="adminLoginForm">
 <input id="adminEmail" type="email" placeholder="Admin Email">
 <input id="adminPass" type="password" placeholder="Admin Password">
@@ -177,7 +177,8 @@ th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
 </div>
 
 <div id="offers" class="hidden">
-<div class="card"><h2>Offers Board</h2><p>Only Admin can post offers.</p></div>
+<div class="card"><h2>Offers Board</h2>
+<p>Approved offers from I Want to Support. Everybody can view, only Admin can make changes.</p></div>
 <div id="offersList" class="grid"><div class="card">Loading offers...</div></div>
 <div class="card hidden" id="offerFormCard" style="margin-top:16px">
 <h3>+ Post an Offer (Admin)</h3>
@@ -194,7 +195,7 @@ th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
 <div class="card hero">
 <span class="badge">PARTNER WITH US</span>
 <h2>🤝 I Want to Support</h2>
-<p>Do you want to help a school, community or organisation? Fill this form. Your message goes privately to the Admin, who will contact you.</p>
+<p>Fill this form to offer support. Admin will approve it, then it will show on Offers Board for everybody to view.</p>
 </div>
 <div class="card">
 <h3>Send a Support Request</h3>
@@ -206,16 +207,16 @@ th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
 <input id="supOffer" placeholder="What do you want to offer? e.g. Books, Computers, Money, Training *">
 <textarea id="supMessage" rows="4" placeholder="Your message to Admin..."></textarea>
 <button class="btn btn-yellow" onclick="addSupport()">📩 Send to Admin</button>
-<p class="small">🔒 Private: Only the Admin can see your message and contact details.</p>
+<p class="small">🔒 Private until Admin approves. After approval, it shows on Offers Board.</p>
 </div>
 <div class="card">
 <h3>🏆 Approved Supporters</h3>
-<p style="margin:8px 0">These organisations have been approved by Admin.</p>
+<p style="margin:8px 0">Approved supporters now show on <b>Offers Board</b>. Go there to view them.</p>
 <div id="approvedList">Loading...</div>
 </div>
 <div class="card hidden" id="supportInboxCard" style="border:2px solid #f2b705">
 <h3>📥 Support Requests Inbox (Admin Only)</h3>
-<p style="margin:8px 0">People who want to support. Approve, reject, then notify them.</p>
+<p style="margin:8px 0">Approve here, then confirm it on Offers Board. Only Admin has this access.</p>
 <div id="supportList">Loading...</div>
 </div>
 </div>
@@ -358,7 +359,7 @@ firebase.auth().onAuthStateChanged(function(user){
 isAdmin=!!(user&&user.uid===ADMIN_UID);
 document.getElementById("adminStatus").innerText=isAdmin?
 "✅ Logged in as Admin. You can post, approve and delete.":
-"Visitors can view and submit a Need. Admin login to approve Needs / post Offers.";
+"Visitors can view and submit a Need / Support. Admin login to approve.";
 document.getElementById("adminLoginForm").classList.toggle("hidden",isAdmin);
 document.getElementById("adminLogoutBtn").classList.toggle("hidden",!isAdmin);
 document.getElementById("needFormCard").classList.toggle("hidden",!isAdmin);
@@ -501,7 +502,7 @@ return '<div class="list-item">'
 +'<b>Offer:</b> '+esc(r.offer)+'</p>'
 +(isAdmin?'<button class="btn btn-small btn-red" style="margin-top:8px" onclick="deleteItem(\'gph_approved_support\',\''+r._id+'\')">Remove</button>':'')
 +'</div>';
-}).join(""):"<p>No approved supporters yet.</p>";
+}).join(""):"<p>Approved offers will show on Offers Board.</p>";
 }
 
 function renderSupport(){
@@ -526,7 +527,7 @@ return '<div class="list-item">'
 +'<b>What They Offer:</b> '+esc(r.offer)+'<br>'
 +'<b>Message:</b> '+esc(r.message||"-")+'</p>'
 +'<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">'
-+(status!=="Approved"?'<button class="btn btn-small" onclick="approveSupport(\''+r._id+'\')">✅ Approve</button>':'')
++(status!=="Approved"?'<button class="btn btn-small" onclick="approveSupport(\''+r._id+'\')">✅ Approve to Offers Board</button>':'')
 +(status!=="Rejected"?'<button class="btn btn-small btn-yellow" onclick="rejectSupport(\''+r._id+'\')">❌ Reject</button>':'')
 +(phone.length>=9?'<a href="https://wa.me/'+phone+'?text='+msg+'" target="_blank"><button class="btn btn-small">💬 Notify WhatsApp</button></a>':'')
 +((r.contact||"").includes("@")?'<a href="mailto:'+esc(r.contact)+'?subject=Ghana Partnership Hub - Your Request '+status+'&body='+msg+'"><button class="btn btn-small">📧 Notify Email</button></a>':'')
@@ -540,16 +541,20 @@ function approveSupport(id){
 if(!requireAdmin())return;
 var r=allSupport.find(function(x){return x._id===id;});
 if(!r)return;
-if(!confirm("Approve "+r.org+"? They will show publicly as Approved Supporter."))return;
-db.ref("gph_approved_support").push({
-org:r.org,location:r.location,target:r.target,
-offer:r.offer,createdAt:Date.now()
+if(!confirm("Approve "+r.org+"? It will show on Offers Board for everybody."))return;
+db.ref("gph_offers").push({
+org:r.org,
+title:r.offer,
+location:r.location,
+contact:r.person+" - "+r.contact,
+desc:"Supporting: "+r.target+". "+(r.message||""),
+createdAt:Date.now()
 })
 .then(function(){
 return db.ref("gph_support_requests/"+id).update({status:"Approved"});
 })
 .then(function(){
-alert("✅ Approved! Now click Notify WhatsApp/Email to inform them.");
+alert("✅ Approved! Go to Offers Board to confirm it is showing. Now click Notify WhatsApp/Email to inform them.");
 })
 .catch(function(e){alert("❌ Error: "+e.message);});
 }
@@ -579,6 +584,7 @@ return '<div class="card">'
 document.getElementById("offersList").innerHTML=
 allOffers.length?allOffers.map(function(o){
 return '<div class="card mini">'
++'<span class="tag">✅ Approved Offer</span>'
 +'<h3>'+esc(o.org)+' - '+esc(o.title)+'</h3>'
 +'<p>'+esc(o.desc)+'</p>'
 +'<p style="margin-top:8px"><b>Location:</b> '+esc(o.location)+'<br>'
@@ -637,7 +643,7 @@ status:"Pending",createdAt:Date.now()
 .then(function(){
 ["supOrg","supPerson","supContact","supLocation","supTarget","supOffer","supMessage"]
 .forEach(function(id){document.getElementById(id).value="";});
-alert("✅ Thank you! Your request has been delivered to Admin. Status: ⏳ Pending Approval. Admin will contact you after approval.");
+alert("✅ Thank you! Your request has been delivered to Admin. Status: ⏳ Pending Approval. After approval it will show on Offers Board.");
 })
 .catch(function(e){alert("❌ Error: "+e.message);});
 }
