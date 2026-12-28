@@ -139,7 +139,7 @@ th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
 <div id="needsList"><div class="card">Loading needs from Firebase...</div></div>
 
 <div class="card" style="border:2px solid #0b5e2a">
-<h3>📌 Post Your Need</h3>
+<h3> Post Your Need</h3>
 <p style="margin:8px 0">Are you a school, community or organisation that needs support? Fill this form. It goes privately to Admin for approval.</p>
 <input id="vNeedOrg" placeholder="School / Organisation Name *">
 <input id="vNeedPerson" placeholder="Person in Charge (Full Name) *">
@@ -151,12 +151,12 @@ th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
 <option>Agriculture</option><option>Technology</option><option>Other</option>
 </select>
 <textarea id="vNeedDesc" rows="3" placeholder="Describe the need... *"></textarea>
-<button class="btn btn-yellow" onclick="addNeedRequest()">📩 Send Need to Admin</button>
-<p class="small">🔒 You cannot edit or delete other people's needs. Only Admin can approve, reject or delete.</p>
+<button class="btn btn-yellow" onclick="addNeedRequest()"> Send Need to Admin</button>
+<p class="small">  Only Admin can approve.</p>
 </div>
 
 <div class="card hidden" id="needInboxCard" style="border:2px solid #f2b705">
-<h3>📥 Need Requests Inbox (Admin Only)</h3>
+<h3> Need Requests Inbox (Admin Only)</h3>
 <p style="margin:8px 0">Needs submitted by visitors. Approve to publish on Needs Board.</p>
 <div id="needRequestList">Loading...</div>
 </div>
@@ -206,16 +206,16 @@ th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
 <input id="supTarget" placeholder="Which School / Community / Organisation do you want to help? *">
 <input id="supOffer" placeholder="What do you want to offer? e.g. Books, Computers, Money, Training *">
 <textarea id="supMessage" rows="4" placeholder="Your message to Admin..."></textarea>
-<button class="btn btn-yellow" onclick="addSupport()">📩 Send to Admin</button>
-<p class="small">🔒 Private until Admin approves. After approval, it shows on Offers Board.</p>
+<button class="btn btn-yellow" onclick="addSupport()"> Send to Admin</button>
+<p class="small"> Private until Admin approves. After approval, it shows on Offers Board.</p>
 </div>
 <div class="card">
-<h3>🏆 Approved Supporters</h3>
+<h3> Approved Supporters</h3>
 <p style="margin:8px 0">Approved supporters now show on <b>Offers Board</b>. Go there to view them.</p>
 <div id="approvedList">Loading...</div>
 </div>
 <div class="card hidden" id="supportInboxCard" style="border:2px solid #f2b705">
-<h3>📥 Support Requests Inbox (Admin Only)</h3>
+<h3> Support Requests Inbox (Admin Only)</h3>
 <p style="margin:8px 0">Approve here, then confirm it on Offers Board. Only Admin has this access.</p>
 <div id="supportList">Loading...</div>
 </div>
@@ -282,7 +282,7 @@ th,td{padding:10px;border-bottom:1px solid #eee;text-align:left}
 <div class="card mini clickable" onclick="showDashboardList('matched')"><h3>6</h3><p>Partnerships Matched</p><p class="viewText">👆 Tap to view them</p></div>
 <div class="card mini clickable" onclick="showDashboardList('projects')"><h3>3</h3><p>Projects In Progress</p><p class="viewText">👆 Tap to view them</p></div>
 </div>
-<div class="card" id="dashboardDetail"><h3>Select a card above 👆</h3><p style="margin-top:8px">The list will appear here.</p></div>
+<div class="card" id="dashboardDetail"><h3>Select a card above </h3><p style="margin-top:8px">The list will appear here.</p></div>
 <div class="card">
 <h3>Demo Project: School Digital Skills</h3>
 <p><b>Partners:</b> Basic School + UENR + Local Business</p>
@@ -314,18 +314,18 @@ firebase.initializeApp(firebaseConfig);
 var db=firebase.database(),isAdmin=false;
 
 var organisations=[
-{name:"UENR",type:"University",location:"Sunyani",status:"✅ Verified"},
-{name:"Basic School - The Headmistress",type:"School",location:"Sunyani Area",status:"✅ Verified"},
-{name:"District Assembly",type:"Government",location:"Sunyani",status:"✅ Verified"},
-{name:"Local Business",type:"Business",location:"Sunyani",status:"⏳ Pending"},
-{name:"Community NGO",type:"NGO",location:"Bono Region",status:"✅ Verified"},
-{name:"Youth Volunteers Group",type:"Youth Group",location:"Sunyani",status:"✅ Verified"},
-{name:"Health Directorate",type:"Government",location:"Bono Region",status:"✅ Verified"},
-{name:"Farmers Association",type:"Association",location:"Sunyani Area",status:"✅ Verified"},
-{name:"Women's Group",type:"Community",location:"Sunyani Area",status:"✅ Verified"},
-{name:"ICT Training Centre",type:"Business",location:"Sunyani",status:"✅ Verified"},
-{name:"Church Community Group",type:"Faith Group",location:"Sunyani",status:"✅ Verified"},
-{name:"Library Service",type:"Government",location:"Bono Region",status:"✅ Verified"}
+{name:"UENR",type:"University",location:"Sunyani",status:" Verified"},
+{name:"Basic School - The Headmistress",type:"School",location:"Sunyani Area",status:" Verified"},
+{name:"District Assembly",type:"Government",location:"Sunyani",status:" Verified"},
+{name:"Local Business",type:"Business",location:"Sunyani",status:" Pending"},
+{name:"Community NGO",type:"NGO",location:"Bono Region",status:" Verified"},
+{name:"Youth Volunteers Group",type:"Youth Group",location:"Sunyani",status:" Verified"},
+{name:"Health Directorate",type:"Government",location:"Bono Region",status:" Verified"},
+{name:"Farmers Association",type:"Association",location:"Sunyani Area",status:" Verified"},
+{name:"Women's Group",type:"Community",location:"Sunyani Area",status:" Verified"},
+{name:"ICT Training Centre",type:"Business",location:"Sunyani",status:" Verified"},
+{name:"Church Community Group",type:"Faith Group",location:"Sunyani",status:" Verified"},
+{name:"Library Service",type:"Government",location:"Bono Region",status:" Verified"}
 ];
 var matched=[
 "Basic School + UENR — Digital Skills Training",
@@ -358,7 +358,7 @@ return (b.createdAt||0)-(a.createdAt||0);
 firebase.auth().onAuthStateChanged(function(user){
 isAdmin=!!(user&&user.uid===ADMIN_UID);
 document.getElementById("adminStatus").innerText=isAdmin?
-"✅ Logged in as Admin. You can post, approve and delete.":
+" Logged in as Admin. You can post, approve and delete.":
 "Visitors can view and submit a Need / Support. Admin login to approve.";
 document.getElementById("adminLoginForm").classList.toggle("hidden",isAdmin);
 document.getElementById("adminLogoutBtn").classList.toggle("hidden",!isAdmin);
@@ -395,9 +395,9 @@ firebase.auth().signInWithEmailAndPassword(email,pass)
 if(c.user.uid!==ADMIN_UID){
 alert("This account is not Admin.");
 firebase.auth().signOut();
-}else alert("✅ Welcome Admin!");
+}else alert(" Welcome Admin!");
 })
-.catch(function(e){alert("❌ Login failed: "+e.message);});
+.catch(function(e){alert(" Login failed: "+e.message);});
 }
 function adminLogout(){firebase.auth().signOut();}
 
@@ -432,9 +432,9 @@ desc:desc,status:"Pending",createdAt:Date.now()
 .then(function(){
 ["vNeedOrg","vNeedPerson","vNeedTitle","vNeedLocation","vNeedContact","vNeedDesc"]
 .forEach(function(id){document.getElementById(id).value="";});
-alert("✅ Thank you! Your need has been sent to Admin. Status: ⏳ Pending Approval. Admin will contact you and publish it if approved.");
+alert(" Thank you! Your need has been sent to Admin. Status: ⏳ Pending Approval. Admin will contact you and publish it if approved.");
 })
-.catch(function(e){alert("❌ Error: "+e.message);});
+.catch(function(e){alert(" Error: "+e.message);});
 }
 
 function renderNeedRequests(){
@@ -443,8 +443,8 @@ if(!box)return;
 box.innerHTML=allNeedRequests.length?allNeedRequests.map(function(r){
 var date=r.createdAt?new Date(r.createdAt).toLocaleString():"";
 var status=r.status||"Pending";
-var badge=status==="Approved"?"✅ Approved":
-status==="Rejected"?"❌ Rejected":"⏳ Pending";
+var badge=status==="Approved"?" Approved":
+status==="Rejected"?" Rejected":" Pending";
 var phone=(r.contact||"").replace(/[^0-9]/g,"");
 if(phone.charAt(0)==="0")phone="233"+phone.substring(1);
 var msg=encodeURIComponent("Hello "+r.person+", this is Ghana Partnership Hub Admin. Your need request from "+r.org+" ("+r.title+") has been "+status.toLowerCase()+". Thank you!");
@@ -458,8 +458,8 @@ return '<div class="list-item">'
 +'<b>Location:</b> '+esc(r.location)+'<br>'
 +'<b>Description:</b> '+esc(r.desc)+'</p>'
 +'<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">'
-+(status!=="Approved"?'<button class="btn btn-small" onclick="approveNeed(\''+r._id+'\')">✅ Approve & Publish</button>':'')
-+(status!=="Rejected"?'<button class="btn btn-small btn-yellow" onclick="rejectNeed(\''+r._id+'\')">❌ Reject</button>':'')
++(status!=="Approved"?'<button class="btn btn-small" onclick="approveNeed(\''+r._id+'\')"> Approve & Publish</button>':'')
++(status!=="Rejected"?'<button class="btn btn-small btn-yellow" onclick="rejectNeed(\''+r._id+'\')"> Reject</button>':'')
 +(phone.length>=9?'<a href="https://wa.me/'+phone+'?text='+msg+'" target="_blank"><button class="btn btn-small">💬 Notify WhatsApp</button></a>':'')
 +'<button class="btn btn-small btn-red" onclick="deleteItem(\'gph_need_requests\',\''+r._id+'\')">Delete</button>'
 +'</div></div>';
@@ -480,9 +480,9 @@ category:r.category,desc:r.desc,createdAt:Date.now()
 return db.ref("gph_need_requests/"+id).update({status:"Approved"});
 })
 .then(function(){
-alert("✅ Approved! It is now on Needs Board. Click Notify WhatsApp to inform them.");
+alert(" Approved! It is now on Needs Board. Click Notify WhatsApp to inform them.");
 })
-.catch(function(e){alert("❌ Error: "+e.message);});
+.catch(function(e){alert(" Error: "+e.message);});
 }
 function rejectNeed(id){
 if(!requireAdmin())return;
@@ -495,7 +495,7 @@ var box=document.getElementById("approvedList");
 if(!box)return;
 box.innerHTML=allApproved.length?allApproved.map(function(r){
 return '<div class="list-item">'
-+'<span class="tag">✅ Approved by Admin</span>'
++'<span class="tag"> Approved by Admin</span>'
 +'<h3 style="margin:8px 0;color:#0b5e2a">'+esc(r.org)+'</h3>'
 +'<p style="line-height:1.7"><b>Location:</b> '+esc(r.location)+'<br>'
 +'<b>Supporting:</b> '+esc(r.target)+'<br>'
@@ -511,8 +511,8 @@ if(!box)return;
 box.innerHTML=allSupport.length?allSupport.map(function(r){
 var date=r.createdAt?new Date(r.createdAt).toLocaleString():"";
 var status=r.status||"Pending";
-var badge=status==="Approved"?"✅ Approved":
-status==="Rejected"?"❌ Rejected":"⏳ Pending";
+var badge=status==="Approved"?" Approved":
+status==="Rejected"?" Rejected":" Pending";
 var phone=(r.contact||"").replace(/[^0-9]/g,"");
 if(phone.charAt(0)==="0")phone="233"+phone.substring(1);
 var msg=encodeURIComponent("Hello "+r.person+", this is Ghana Partnership Hub Admin. Your support request from "+r.org+" to help "+r.target+" has been "+status.toLowerCase()+". Thank you!");
@@ -527,8 +527,8 @@ return '<div class="list-item">'
 +'<b>What They Offer:</b> '+esc(r.offer)+'<br>'
 +'<b>Message:</b> '+esc(r.message||"-")+'</p>'
 +'<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">'
-+(status!=="Approved"?'<button class="btn btn-small" onclick="approveSupport(\''+r._id+'\')">✅ Approve to Offers Board</button>':'')
-+(status!=="Rejected"?'<button class="btn btn-small btn-yellow" onclick="rejectSupport(\''+r._id+'\')">❌ Reject</button>':'')
++(status!=="Approved"?'<button class="btn btn-small" onclick="approveSupport(\''+r._id+'\')"> Approve to Offers Board</button>':'')
++(status!=="Rejected"?'<button class="btn btn-small btn-yellow" onclick="rejectSupport(\''+r._id+'\')"> Reject</button>':'')
 +(phone.length>=9?'<a href="https://wa.me/'+phone+'?text='+msg+'" target="_blank"><button class="btn btn-small">💬 Notify WhatsApp</button></a>':'')
 +((r.contact||"").includes("@")?'<a href="mailto:'+esc(r.contact)+'?subject=Ghana Partnership Hub - Your Request '+status+'&body='+msg+'"><button class="btn btn-small">📧 Notify Email</button></a>':'')
 +'<button class="btn btn-small btn-red" onclick="deleteItem(\'gph_support_requests\',\''+r._id+'\')">Delete</button>'
@@ -554,9 +554,9 @@ createdAt:Date.now()
 return db.ref("gph_support_requests/"+id).update({status:"Approved"});
 })
 .then(function(){
-alert("✅ Approved! Go to Offers Board to confirm it is showing. Now click Notify WhatsApp/Email to inform them.");
+alert(" Approved! Go to Offers Board to confirm it is showing. Now click Notify WhatsApp/Email to inform them.");
 })
-.catch(function(e){alert("❌ Error: "+e.message);});
+.catch(function(e){alert(" Error: "+e.message);});
 }
 function rejectSupport(id){
 if(!requireAdmin())return;
@@ -584,7 +584,7 @@ return '<div class="card">'
 document.getElementById("offersList").innerHTML=
 allOffers.length?allOffers.map(function(o){
 return '<div class="card mini">'
-+'<span class="tag">✅ Approved Offer</span>'
++'<span class="tag"> Approved Offer</span>'
 +'<h3>'+esc(o.org)+' - '+esc(o.title)+'</h3>'
 +'<p>'+esc(o.desc)+'</p>'
 +'<p style="margin-top:8px"><b>Location:</b> '+esc(o.location)+'<br>'
@@ -643,9 +643,9 @@ status:"Pending",createdAt:Date.now()
 .then(function(){
 ["supOrg","supPerson","supContact","supLocation","supTarget","supOffer","supMessage"]
 .forEach(function(id){document.getElementById(id).value="";});
-alert("✅ Thank you! Your request has been delivered to Admin. Status: ⏳ Pending Approval. After approval it will show on Offers Board.");
+alert(" Thank you! Your request has been delivered to Admin. Status: ⏳ Pending Approval. After approval it will show on Offers Board.");
 })
-.catch(function(e){alert("❌ Error: "+e.message);});
+.catch(function(e){alert(" Error: "+e.message);});
 }
 
 function requireAdmin(){
@@ -671,8 +671,8 @@ category:document.getElementById("needCategory").value,
 desc:document.getElementById("needDesc").value,
 createdAt:Date.now()
 })
-.then(function(){alert("✅ Need saved online!");window.scrollTo(0,0);})
-.catch(function(e){alert("❌ Error: "+e.message);});
+.then(function(){alert(" Need saved online!");window.scrollTo(0,0);})
+.catch(function(e){alert(" Error: "+e.message);});
 }
 
 function addOffer(){
@@ -689,8 +689,8 @@ contact:document.getElementById("offerContact").value||"Not given",
 desc:document.getElementById("offerDesc").value,
 createdAt:Date.now()
 })
-.then(function(){alert("✅ Offer saved online!");window.scrollTo(0,0);})
-.catch(function(e){alert("❌ Error: "+e.message);});
+.then(function(){alert(" Offer saved online!");window.scrollTo(0,0);})
+.catch(function(e){alert(" Error: "+e.message);});
 }
 
 function addFeedback(){
@@ -705,7 +705,7 @@ text:text,createdAt:Date.now()
 document.getElementById("fbText").value="";
 alert("Thank you! Feedback saved.");
 })
-.catch(function(e){alert("❌ Error: "+e.message);});
+.catch(function(e){alert("Error: "+e.message);});
 }
 
 function deleteItem(path,id){
@@ -717,17 +717,17 @@ db.ref(path+"/"+id).remove();
 function showDashboardList(type){
 var box=document.getElementById("dashboardDetail"),html="";
 if(type==="orgs")
-html="<h3>✅ Verified Organisations ("+organisations.length+")</h3>"
+html="<h3> Verified Organisations ("+organisations.length+")</h3>"
 +organisations.map(function(o){
 return '<div class="list-item"><b>'+o.name+'</b><br>'
 +o.type+' • '+o.location+'<br>'+o.status+'</div>';
 }).join("");
 if(type==="needs")
-html="<h3>📌 Active Needs ("+allNeeds.length+")</h3>"
+html="<h3> Active Needs ("+allNeeds.length+")</h3>"
 +allNeeds.map(function(n){
 return '<div class="list-item"><span class="tag">'+esc(n.category)+'</span><br>'
 +'<b>'+esc(n.org)+' - '+esc(n.title)+'</b><br>'
-+'📍 '+esc(n.location)+' • 👤 '+esc(n.contact)+'<br>'+esc(n.desc)+'</div>';
++' '+esc(n.location)+' •  '+esc(n.contact)+'<br>'+esc(n.desc)+'</div>';
 }).join("");
 if(type==="matched")
 html="<h3>🤝 Partnerships Matched (6)</h3>"
@@ -735,7 +735,7 @@ html="<h3>🤝 Partnerships Matched (6)</h3>"
 return '<div class="list-item"><b>'+(i+1)+'.</b> '+m+'</div>';
 }).join("");
 if(type==="projects")
-html="<h3>🚀 Projects In Progress (3)</h3>"
+html="<h3> Projects In Progress (3)</h3>"
 +projects.map(function(p){
 return '<div class="list-item"><b>'+p.name+'</b><br>'
 +'Partners: '+p.partners+'<br>Progress: '+p.progress+'%'
